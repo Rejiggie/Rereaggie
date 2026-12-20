@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "target": "esnext",
+    "lib": ["esnext", "dom", "dom.iterable"],
+    "allowImportingTsExtensions": true
+  },
+  "files": [],
+  "references": [],
+  "include": ["playwright.config.ts", "e2e/**/*.ts", "scripts/**/*.ts", "site/**/*.ts", "licenses/**/*.ts"]
+}

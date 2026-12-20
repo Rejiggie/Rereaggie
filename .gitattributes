@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+*.png   binary
+*.jpg   binary
+*.webp  binary
+*.avif  binary
+*.gif   binary
+*.ico   binary
+*.webm  binary
+*.icns  binary
+*.tgz   binary
+
+pnpm-lock.yaml -diff linguist-generated

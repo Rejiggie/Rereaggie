@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["@angular/localize"]
+  },
+  "files": [],
+  "references": [],
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/spec"]
+}

@@ -1,0 +1,9 @@
+/dist
+/.angular
+/coverage
+/playwright-report
+/test-results
+/vendor
+/public/assets
+/src/locale
+pnpm-lock.yaml

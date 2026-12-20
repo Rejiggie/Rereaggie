@@ -1,0 +1,16 @@
+node_modules/
+/dist/
+/.angular/
+/coverage/
+/playwright-report/
+/test-results/
+
+# Pictures and sounds that the build takes from Reaggie's own source
+/public/assets/
+
+# The names of its emotes, read from the same source
+/src/app/room/emote-names.ts
+
+.idea/
+.vs/
+.DS_Store
