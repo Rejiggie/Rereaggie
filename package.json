@@ -10,7 +10,9 @@
     "node": ">=26"
   },
   "scripts": {
-    "test": "jest && node --test \"{program,site}/test/*.test.ts\"",
+    "prepare": "node scripts/emote-names.ts",
+    "art": "node scripts/art.ts",
+    "test": "jest && node --test \"{program,scripts,site}/test/*.test.ts\"",
     "lint": "tsc -p tsconfig.spec.json && tsc -p tsconfig.node.json && tsc -p program/tsconfig.json && eslint .",
     "format": "prettier --write ."
   },
@@ -48,6 +50,7 @@
     "jest": "^30.5.2",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
+    "reaggie": "git+https://git.coom.tech/coomdev/reaggie-frontend.git#8d6ce5eb6d2596b43b98c5436b8cc0026a9ba6a2",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.77.0"
