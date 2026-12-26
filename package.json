@@ -10,8 +10,8 @@
     "node": ">=26"
   },
   "scripts": {
-    "test": "jest && node --test \"program/test/*.test.ts\"",
-    "lint": "tsc -p tsconfig.spec.json && tsc -p program/tsconfig.json && eslint .",
+    "test": "jest && node --test \"{program,site}/test/*.test.ts\"",
+    "lint": "tsc -p tsconfig.spec.json && tsc -p tsconfig.node.json && tsc -p program/tsconfig.json && eslint .",
     "format": "prettier --write ."
   },
   "dependencies": {

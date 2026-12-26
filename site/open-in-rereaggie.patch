@@ -1,0 +1,29 @@
+diff --git a/src/lib/room/top-buttons/RoomMenu.svelte b/src/lib/room/top-buttons/RoomMenu.svelte
+--- a/src/lib/room/top-buttons/RoomMenu.svelte
++++ b/src/lib/room/top-buttons/RoomMenu.svelte
+@@ -1,5 +1,6 @@
+ <script lang="ts">
+   import { pushState } from "$app/navigation";
++  import { page } from "$app/stores";
+   import { Button } from "$lib/components/ui/button";
+   import * as DropdownMenu from "$lib/components/ui/dropdown-menu";
+   import { otherSettings, pollStore, settings } from "$lib/room/stores";
+@@ -16,6 +17,7 @@
+   import { faWrench } from "@fortawesome/free-solid-svg-icons/faWrench";
+   import { faClockRotateLeft } from "@fortawesome/free-solid-svg-icons/faClockRotateLeft";
+   import { faLock } from "@fortawesome/free-solid-svg-icons/faLock";
++  import { faPuzzlePiece } from "@fortawesome/free-solid-svg-icons/faPuzzlePiece";
+   import { faEyeSlash } from "@fortawesome/free-solid-svg-icons/faEyeSlash";
+   import { faTriangleExclamation } from "@fortawesome/free-solid-svg-icons/faTriangleExclamation";
+   import { faHourglassHalf } from "@fortawesome/free-solid-svg-icons/faHourglassHalf";
+@@ -243,6 +245,10 @@
+       <Fa icon={faTableList} class="mr-2" />
+       Public Rooms
+     </DropdownMenu.Item>
++    <DropdownMenu.Item href="/rereaggie/#/{encodeURIComponent($page.params.slug)}" rel="external">
++      <Fa icon={faPuzzlePiece} class="mr-2" />
++      Open in Re:reaggie
++    </DropdownMenu.Item>
+     <DropdownMenu.Separator />
+     <DropdownMenu.Item
+       on:click={() =>
