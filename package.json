@@ -30,6 +30,7 @@
     "@openng/optimus-ui": "^2.2.3",
     "@openng/optimus-ui-tailwindcss": "^2.2.3",
     "@openng/optimus-ui-themes": "^2.2.3",
+    "rejiggie-client": "file:vendor/rejiggie-client-1.0.0.tgz",
     "rxjs": "~7.8.2",
     "tslib": "^2.9.1"
   },
