@@ -10,26 +10,45 @@
   },
   "scripts": {
     "test": "jest",
-    "lint": "tsc -p tsconfig.spec.json",
+    "lint": "tsc -p tsconfig.spec.json && eslint .",
     "format": "prettier --write ."
   },
   "dependencies": {
+    "@angular/cdk": "^22.3.5",
     "@angular/common": "^22.3.4",
     "@angular/compiler": "^22.3.4",
     "@angular/core": "^22.3.4",
+    "@angular/forms": "^22.3.4",
     "@angular/localize": "^22.3.4",
     "@angular/platform-browser": "^22.3.4",
+    "@angular/router": "^22.3.4",
+    "@fortawesome/angular-fontawesome": "^5.1.0",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@openng/optimus-ui": "^2.2.3",
+    "@openng/optimus-ui-tailwindcss": "^2.2.3",
+    "@openng/optimus-ui-themes": "^2.2.3",
     "rxjs": "~7.8.2",
     "tslib": "^2.9.1"
   },
   "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.4",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
     "@swc/core": "1.16.2",
     "@swc/helpers": "^0.5.24",
     "@swc/jest": "^0.2.39",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.12",
+    "angular-eslint": "^22.9.0",
+    "eslint": "^10.17.0",
     "jest": "^30.5.2",
+    "postcss": "^8.5.35",
     "prettier": "^3.10.3",
-    "typescript": "~6.0.3"
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0"
   }
 }
