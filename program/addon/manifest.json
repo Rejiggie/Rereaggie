@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Re:reaggie",
+  "description": "Opens the room of jiggie.fun you are in as a page of Re:reaggie.",
+  "minimum_chrome_version": "121",
+  "browser_specific_settings": {
+    "gecko": { "id": "rereaggie@rejiggie", "strict_min_version": "128.0" }
+  },
+  "icons": {
+    "16": "icon/icon-16.png",
+    "32": "icon/icon-32.png",
+    "48": "icon/icon-48.png",
+    "128": "icon/icon-128.png"
+  },
+  "action": { "default_title": "Open this room in Re:reaggie" },
+  "background": { "service_worker": "button.js", "scripts": ["button.js"] },
+  "permissions": ["declarativeNetRequestWithHostAccess"],
+  "sandbox": { "pages": ["rereaggie/scripts.html"] },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'",
+    "sandbox": "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:"
+  }
+}
