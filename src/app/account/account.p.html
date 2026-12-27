@@ -1,0 +1,267 @@
+<main class="mx-auto flex max-w-5xl flex-col gap-3 px-3 pt-3 lg:max-w-7xl" data-testid="account-page">
+  <rejiggie-page-header icon="user" label="Account" i18n-label="@@accountPage.title" />
+  <div class="grid items-start gap-3 lg:grid-cols-2">
+    <div class="flex min-w-0 flex-col gap-3">
+      <section class="j-panel" data-testid="jiggie-codes">
+        <rejiggie-panel-title icon="key" i18n="@@jiggieAccount.accounts">Your accounts</rejiggie-panel-title>
+        <p class="text-sm text-(--p-text-muted-color)" i18n="@@jiggieAccount.blurb">
+          Anyone who has your key can play as you.
+        </p>
+        <ul class="flex flex-col gap-1">
+          <li>
+            <button
+              type="button"
+              class="j-row-button w-full cursor-pointer text-sm"
+              [attr.aria-pressed]="!account()"
+              (click)="use('')"
+            >
+              <span class="size-3 shrink-0 rounded-full border border-white/40"></span>
+              <span class="min-w-0 flex-1 truncate text-left" i18n="@@jiggieAccount.none"
+                >Without an account</span
+              >
+              @if (!account()) {
+                <fa-icon [icon]="['fas', 'check']" [fixedWidth]="true" />
+              }
+            </button>
+          </li>
+          @for (one of accounts(); track one.token) {
+            <li>
+              <button
+                type="button"
+                class="j-row-button w-full cursor-pointer text-sm"
+                [attr.aria-pressed]="one === account()"
+                data-testid="jiggie-account"
+                (click)="use(one.token)"
+              >
+                <span
+                  class="size-3 shrink-0 rounded-full"
+                  [style.background-color]="one.color || 'var(--p-surface-500)'"
+                ></span>
+                <span class="min-w-0 flex-1 truncate text-left font-semibold">{{
+                  labelOf(one.name, $index)
+                }}</span>
+                @if (one === account()) {
+                  <fa-icon [icon]="['fas', 'check']" [fixedWidth]="true" />
+                }
+              </button>
+            </li>
+          }
+        </ul>
+        <form class="flex flex-wrap items-end gap-2" (ngSubmit)="add()">
+          <div class="flex min-w-40 flex-1 flex-col gap-1">
+            <label class="j-label" for="jiggie-account-code" i18n="@@jiggieAccount.code"
+              >An account key or a jiggie.fun export</label
+            >
+            <input
+              pInputText
+              id="jiggie-account-code"
+              name="jiggie-account-code"
+              type="password"
+              autocomplete="off"
+              maxlength="50000"
+              [ngModel]="typed()"
+              (ngModelChange)="typed.set($event)"
+            />
+          </div>
+          <button
+            pButton
+            type="submit"
+            severity="secondary"
+            [disabled]="busy() || !typed().trim()"
+            i18n="@@jiggieAccount.add"
+          >
+            Add
+          </button>
+          <button pButton type="button" [disabled]="busy()" (click)="make()" i18n="@@jiggieAccount.make">
+            New account
+          </button>
+        </form>
+        <div class="flex flex-wrap gap-2">
+          <button
+            pButton
+            type="button"
+            size="small"
+            severity="secondary"
+            [disabled]="!accounts().length"
+            (click)="save()"
+            i18n="@@jiggieAccount.save"
+          >
+            Save all accounts to a file
+          </button>
+          <button
+            pButton
+            type="button"
+            size="small"
+            severity="secondary"
+            (click)="file.click()"
+            i18n="@@jiggieAccount.read"
+          >
+            Open a file with accounts
+          </button>
+          <input
+            #file
+            type="file"
+            accept=".json,application/json,text/plain"
+            class="hidden"
+            data-testid="jiggie-account-file"
+            (change)="readFile(file)"
+          />
+        </div>
+        <p role="status" class="text-sm empty:hidden">{{ notice() }}</p>
+      </section>
+
+      @if (account(); as chosen) {
+        <section class="j-panel" data-testid="jiggie-profile">
+          <rejiggie-panel-title icon="user" i18n="@@account.profile">Profile</rejiggie-panel-title>
+          <div class="flex flex-wrap items-end gap-3">
+            <div class="flex min-w-40 flex-1 flex-col gap-1">
+              <rejiggie-name-field
+                [name]="chosen.name"
+                [placeholder]="nameWithout"
+                (renamed)="rename($event)"
+              />
+            </div>
+            <rejiggie-color-picker
+              [value]="shownColor()"
+              (valueChange)="recolor($event)"
+              label="Player color"
+              i18n-label="@@profile.colorLabel"
+            />
+          </div>
+          <p class="text-sm">
+            <a class="underline" [routerLink]="bingoPath" i18n="@@jiggieAccount.pictures"
+              >Your avatar and background come with the bingo card</a
+            >
+          </p>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              pButton
+              type="button"
+              size="small"
+              severity="secondary"
+              (click)="copy(chosen.token)"
+              i18n="@@jiggieAccount.copy"
+            >
+              Copy the key
+            </button>
+            <button
+              pButton
+              type="button"
+              size="small"
+              severity="secondary"
+              (click)="confirmDrop(chosen.token)"
+            >
+              {{ dropText }}
+            </button>
+          </div>
+        </section>
+      }
+
+      @if (followedLines().length) {
+        <section class="j-panel" data-testid="jiggie-followed">
+          <rejiggie-panel-title icon="bell" i18n="@@jiggieAccount.followed"
+            >Players you follow</rejiggie-panel-title
+          >
+          <ul class="flex flex-col gap-2">
+            @for (line of followedLines(); track $index) {
+              <li class="flex items-center gap-2">
+                <span class="min-w-0 flex-1">
+                  <span class="block truncate font-semibold">{{ line.name }}</span>
+                  <span class="block text-xs text-(--p-text-muted-color)">{{ line.detail }}</span>
+                </span>
+                <button
+                  pButton
+                  type="button"
+                  size="small"
+                  severity="secondary"
+                  outlined
+                  [disabled]="busy()"
+                  (click)="unfollow($index)"
+                  i18n="@@jiggieAccount.unfollow"
+                >
+                  Stop following
+                </button>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+
+    <div class="flex min-w-0 flex-col gap-3">
+      <section class="j-panel" data-testid="jiggie-own-rooms">
+        <rejiggie-panel-title icon="cube" i18n="@@jiggieAccount.rooms"
+          >Rooms you have rights in</rejiggie-panel-title
+        >
+        <ul class="flex max-h-80 flex-col gap-1 overflow-y-auto">
+          @for (room of rooms(); track room) {
+            <li class="flex items-center gap-2">
+              <a class="min-w-0 flex-1 truncate underline" [routerLink]="[home, room]">{{ room }}</a>
+              <button
+                pButton
+                type="button"
+                size="small"
+                severity="secondary"
+                outlined
+                rejiggieHint="You lose your rights in that room for good"
+                i18n-rejiggieHint="@@jiggieAccount.forgetHint"
+                (click)="forgetRoom(room)"
+                i18n="@@jiggieAccount.forget"
+              >
+                Give up rights
+              </button>
+            </li>
+          } @empty {
+            <li class="text-sm text-(--p-text-muted-color)" i18n="@@jiggieAccount.noRooms">None yet.</li>
+          }
+        </ul>
+      </section>
+
+      @if (account()) {
+        @for (shown of lists(); track shown.list) {
+          <section class="j-panel" [attr.data-testid]="'jiggie-' + shown.list">
+            <rejiggie-panel-title [icon]="$any(shown.icon)">{{ shown.title }}</rejiggie-panel-title>
+            <ul class="flex flex-col gap-2">
+              @for (entry of shown.entries; track entry.id) {
+                <li class="flex items-center gap-2">
+                  <span class="min-w-0 flex-1">
+                    <span class="block truncate font-semibold">{{ entry.name }}</span>
+                    <span class="block text-xs text-(--p-text-muted-color)">{{ entry.detail }}</span>
+                  </span>
+                  <button
+                    pButton
+                    type="button"
+                    size="small"
+                    severity="secondary"
+                    outlined
+                    [disabled]="busy()"
+                    (click)="remove(shown.list, entry.id)"
+                  >
+                    {{ shown.remove }}
+                  </button>
+                </li>
+              } @empty {
+                <li class="text-sm text-(--p-text-muted-color)">{{ shown.none }}</li>
+              }
+            </ul>
+            @if (shown.list === 'followers') {
+              <h3 class="j-label" i18n="@@jiggieAccount.unasked">Anyone can follow these without asking</h3>
+              @for (event of followEvents; track event) {
+                <rejiggie-switch-row
+                  [inputId]="'jiggie-follow-' + event"
+                  [label]="followLabels[event]"
+                  [on]="unasked().has(event)"
+                  (onChange)="allow(event, $event)"
+                />
+              }
+            }
+          </section>
+        }
+      }
+    </div>
+  </div>
+</main>
+
+<rejiggie-question />
+
+<rejiggie-footer />

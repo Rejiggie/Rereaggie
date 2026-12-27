@@ -1,0 +1,134 @@
+<main class="mx-auto flex max-w-6xl flex-col gap-3 px-2 pt-2" data-testid="bingo-page">
+  <rejiggie-page-header icon="dice" label="Bingo card" i18n-label="@@jiggieBingo.tab" />
+  <div class="j-panel">
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-center">
+      <section class="flex w-full min-w-0 flex-col gap-3 lg:max-w-[max(28rem,min(48rem,100dvh-18rem))]">
+        @if (draft()) {
+          <div class="flex flex-wrap items-end gap-2">
+            <div class="flex min-w-0 flex-1 flex-col gap-1">
+              <label
+                class="j-label"
+                id="jiggie-bingo-label"
+                for="jiggie-bingo-square"
+                i18n="@@jiggieBingo.square"
+                >Square {{ chosen() + 1 }}</label
+              >
+              <p-select
+                inputId="jiggie-bingo-square"
+                ariaLabelledBy="jiggie-bingo-label"
+                [options]="$any(choices())"
+                optionLabel="desc"
+                optionValue="id"
+                [filter]="true"
+                [ngModel]="grid()[chosen()]?.id"
+                (ngModelChange)="put($event)"
+              />
+            </div>
+            <button pButton type="button" [disabled]="busy()" (click)="save()" i18n="@@jiggieBingo.save">
+              Save card
+            </button>
+            <button
+              pButton
+              type="button"
+              severity="secondary"
+              outlined
+              (click)="draft.set(undefined)"
+              i18n="@@jiggieBingo.cancel"
+            >
+              Cancel
+            </button>
+          </div>
+          <p class="text-sm text-(--p-text-muted-color)" i18n="@@jiggieBingo.once">
+            A saved card can't be changed.
+          </p>
+        }
+
+        @if (card()) {
+          <rereaggie-jiggie-card
+            [grid]="grid()"
+            [chosen]="draft() ? chosen() : undefined"
+            (picked)="chosen.set($event)"
+          />
+        }
+      </section>
+
+      <aside class="flex flex-col gap-4 lg:w-80">
+        <form class="flex flex-col gap-1" (ngSubmit)="load()">
+          <label class="j-label" for="jiggie-card-code" i18n="@@jiggieCode.bingo">Bingo code</label>
+          <div class="flex gap-2">
+            <input
+              pInputText
+              id="jiggie-card-code"
+              name="jiggie-card-code"
+              autocomplete="off"
+              maxlength="100"
+              class="min-w-0 flex-1"
+              [ngModel]="code()"
+              (ngModelChange)="code.set($event)"
+            />
+            <button pButton type="submit" severity="secondary" [disabled]="busy()" i18n="@@jiggieBingo.load">
+              Load
+            </button>
+          </div>
+          <p class="text-xs text-(--p-text-muted-color)" i18n="@@jiggieBingo.codeHint">
+            Anyone with this code has your card.
+          </p>
+        </form>
+
+        @if (card()?.editable && !isEmpty() && !draft()) {
+          <button
+            pButton
+            type="button"
+            severity="secondary"
+            [disabled]="busy()"
+            (click)="edit()"
+            i18n="@@jiggieBingo.change"
+          >
+            Change the card
+          </button>
+        }
+
+        @if (lines().length) {
+          <section class="j-panel flex flex-col gap-4" data-testid="jiggie-bingo-won">
+            <div>
+              <h3 class="j-panel-title">
+                <fa-icon [icon]="['fas', 'trophy']" />
+                <ng-container i18n="@@jiggieBingo.wonTitle">Bingo!</ng-container>
+              </h3>
+              <p class="text-sm" i18n="@@jiggieBingo.wonBlurb">
+                Filled on your card: {{ namesOf(lines()) }}.
+              </p>
+            </div>
+            <rejiggie-picture-field
+              label="Avatar"
+              i18n-label="@@jiggieBingo.icon"
+              [outputWidth]="sizes.icon.width"
+              [outputHeight]="sizes.icon.height"
+              [keep]="keepIcon"
+              data-testid="jiggie-bingo-icon"
+            />
+            <rejiggie-picture-field
+              label="Background"
+              i18n-label="@@jiggieBingo.banner"
+              rejiggieHint="Rooms only show it if you also have an avatar."
+              i18n-rejiggieHint="@@jiggieBingo.bannerHint"
+              [aspect]="sizes.banner.width / sizes.banner.height"
+              [outputWidth]="sizes.banner.width"
+              [outputHeight]="sizes.banner.height"
+              [keep]="keepBanner"
+              data-testid="jiggie-bingo-banner"
+            />
+          </section>
+        } @else if (!isEmpty()) {
+          <p class="text-sm text-(--p-text-muted-color)" i18n="@@jiggieBingo.noLine">
+            Get a bingo to add an avatar and a background.
+          </p>
+        }
+
+        <p role="status" class="min-h-6 text-sm">{{ notice() }}</p>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<rejiggie-footer />

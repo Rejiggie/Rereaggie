@@ -4,6 +4,9 @@ const framed: Route = {
   path: '',
   loadComponent: () => import('./frame/frame.p').then(m => m.FramePage),
   children: [
+    { path: 'account', loadComponent: () => import('./account/account.p').then(m => m.AccountPage) },
+    { path: 'puzzles', loadComponent: () => import('./puzzles/puzzles.p').then(m => m.PuzzlesPage) },
+    { path: 'bingo', loadComponent: () => import('./bingo/bingo.p').then(m => m.BingoPage) },
     {
       path: 'lorecomics',
       loadComponent: () => import('rejiggie-client/pages/lore/lore.p').then(m => m.LorePage),
