@@ -12,7 +12,7 @@
   "scripts": {
     "prepare": "node scripts/emote-names.ts",
     "art": "node scripts/art.ts",
-    "test": "jest && node --test \"{program,scripts,site}/test/*.test.ts\"",
+    "test": "jest && node --test \"{program,scripts,site,licenses}/test/*.test.ts\"",
     "lint": "tsc -p tsconfig.spec.json && tsc -p tsconfig.node.json && tsc -p program/tsconfig.json && eslint .",
     "format": "prettier --write ."
   },

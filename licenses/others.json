@@ -1,0 +1,60 @@
+[
+  {
+    "name": "Reaggie",
+    "package": "reaggie",
+    "what": "Sprites and sounds, the shapes of the pieces and the messages between page and server",
+    "license": "MIT-0",
+    "source": "https://git.coom.tech/coomdev/reaggie-frontend",
+    "text": "jiggie.txt"
+  },
+  {
+    "name": "Reaggie's server",
+    "what": "The rooms of jiggie.fun, and how a room works when you play alone",
+    "license": "MIT-0",
+    "source": "https://git.coom.tech/ebin2/reaggie",
+    "text": "jiggie.txt"
+  },
+  {
+    "name": "jiggie.fun",
+    "what": "Jig & Gie, the comics, the emotes, the doodles in the background, and the outline of the icon",
+    "license": "Drawn for jiggie.fun, used with permission",
+    "source": "https://jiggie.fun",
+    "text": "drawings.txt",
+    "isNotOpen": true
+  },
+  {
+    "name": "Complete Chime by FoolBoyMedia",
+    "what": "The sound of a solved puzzle, converted to WebM by jiggie.fun",
+    "license": "CC-BY-4.0",
+    "source": "https://freesound.org/people/FoolBoyMedia/sounds/352661/",
+    "text": "complete-chime.txt"
+  },
+  {
+    "name": "Comic Relief",
+    "what": "The font of a rainbow name, on a device that doesn't have Comic Sans",
+    "license": "OFL-1.1",
+    "source": "https://github.com/loudifier/Comic-Relief",
+    "text": "comic-relief.txt"
+  },
+  {
+    "name": "potpack",
+    "what": "How boxes are packed when pieces are laid out",
+    "license": "ISC",
+    "source": "https://github.com/mapbox/potpack",
+    "text": "potpack.txt"
+  },
+  {
+    "name": "Tailwind CSS",
+    "what": "The base of the styles",
+    "license": "MIT",
+    "source": "https://github.com/tailwindlabs/tailwindcss",
+    "text": "tailwindcss.txt"
+  },
+  {
+    "name": "Node.js",
+    "what": "What the program runs on, in the program only",
+    "license": "MIT",
+    "source": "https://github.com/nodejs/node",
+    "isInProgramOnly": true
+  }
+]
