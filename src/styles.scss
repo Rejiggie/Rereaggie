@@ -1,0 +1,9 @@
+@use 'rejiggie-client/styles';
+
+:root {
+  --j-helper-size: 0.75;
+}
+
+@source '../node_modules/rejiggie-client/lib';
+@source not '../e2e';
+@source not '../tools';

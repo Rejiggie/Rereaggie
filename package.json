@@ -11,10 +11,16 @@
   },
   "scripts": {
     "prepare": "node scripts/emote-names.ts",
+    "start": "node scripts/start.ts",
     "art": "node scripts/art.ts",
+    "build": "node scripts/art.ts && ng build",
     "test": "jest && node --test \"{program,scripts,site,licenses}/test/*.test.ts\"",
     "lint": "tsc -p tsconfig.spec.json && tsc -p tsconfig.node.json && tsc -p program/tsconfig.json && eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "texts": "node scripts/texts.ts",
+    "translations": "node translations/translate.cjs",
+    "program": "pnpm build && node licenses/list.ts --page dist/page --node && node program/build/make.ts",
+    "site": "pnpm build && node licenses/list.ts --page dist/page && node site/make.ts"
   },
   "dependencies": {
     "@angular/cdk": "^22.3.5",

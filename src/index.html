@@ -1,0 +1,37 @@
+<!doctype html>
+
+<html lang="en" class="j-dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+        default-src 'none';
+        script-src 'self';
+        style-src 'self' 'unsafe-inline';
+        img-src 'self' blob: data: https://invidious.nerdvpn.de https://yewtu.be https://inv.nadeko.net;
+        media-src 'self' blob:;
+        font-src 'self';
+        connect-src 'self' blob: wss://ws.jiggie.fun https://translate.googleapis.com https://clients5.google.com
+          https://invidious.nerdvpn.de https://yewtu.be https://inv.nadeko.net;
+        frame-src 'self';
+        worker-src 'self' blob:;
+        manifest-src 'self';
+        base-uri 'self';
+        form-action 'self'
+      "
+    />
+    <title>Re:reaggie</title>
+    <base href="./" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
+    <meta name="description" content="Another page for the rooms of jiggie.fun." />
+    <meta name="theme-color" content="#09090b" />
+    <link rel="icon" type="image/png" href="assets/icon/android-chrome-48x48.png" />
+    <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="preload" as="fetch" crossorigin href="assets/backgrounds/images.json" />
+  </head>
+  <body>
+    <rejiggie-root></rejiggie-root>
+  </body>
+</html>

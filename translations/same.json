@@ -1,0 +1,20 @@
+[
+  "Account",
+  "Account {$number}",
+  "Avatar",
+  "Bingo",
+  "Bingo!",
+  "Code",
+  "Contact",
+  "Host",
+  "Jukebox",
+  "NSFW",
+  "Name",
+  "Puzzle",
+  "Puzzles",
+  "Restrictions",
+  "Room",
+  "Tags",
+  "{$START_TAG_KBD}/help{$CLOSE_TAG_KBD}",
+  "{$START_TAG_KBD}Home{$CLOSE_TAG_KBD}, {$START_TAG_KBD}End{$CLOSE_TAG_KBD}"
+]
