@@ -1,0 +1,122 @@
+{
+  "room": {
+    "id": "solo~0123456789ab",
+    "madeAt": 1798000000000,
+    "pictures": ["solo-0123456789ab-0.png"],
+    "bags": [],
+    "heldBack": [],
+    "facts": {
+      "boardWidth": 3550,
+      "boardHeight": 2650,
+      "name": "Vesper",
+      "seed": 32768,
+      "jitter": "0.15",
+      "tabSize": "0.1",
+      "cornerJitter": "0.15",
+      "fakeEdge": false,
+      "zigzag": false,
+      "noedge": false,
+      "square": false,
+      "rotation": false,
+      "flipping": false,
+      "hidePreview": false,
+      "nolockunlock": false,
+      "nomultiselect": false,
+      "norectselect": false,
+      "nostack": false,
+      "sets": [
+        {
+          "image": "solo-0123456789ab-0.png",
+          "width": 2250,
+          "height": 1500,
+          "imageWidth": 600,
+          "imageHeight": 400,
+          "cols": 3,
+          "rows": 2,
+          "xf": [1, 0, 0, 0, 1, 0]
+        }
+      ],
+      "groups": [
+        {
+          "id": 0,
+          "ids": [],
+          "indices": [0],
+          "set": 0,
+          "x": 875,
+          "y": 875,
+          "rot": 0,
+          "f": false
+        },
+        {
+          "id": 5,
+          "ids": [],
+          "indices": [5],
+          "set": 0,
+          "x": 2675,
+          "y": 1775,
+          "rot": 0,
+          "f": false
+        },
+        {
+          "id": 1,
+          "ids": [],
+          "indices": [1],
+          "set": 0,
+          "x": 1775,
+          "y": 875,
+          "rot": 0,
+          "f": false
+        },
+        {
+          "id": 4,
+          "ids": [],
+          "indices": [4],
+          "set": 0,
+          "x": 1775,
+          "y": 1775,
+          "rot": 0,
+          "f": false
+        },
+        {
+          "id": 2,
+          "ids": [],
+          "indices": [2],
+          "set": 0,
+          "x": 700,
+          "y": 800,
+          "rot": 0,
+          "f": false
+        },
+        {
+          "id": 3,
+          "ids": [],
+          "indices": [3],
+          "set": 0,
+          "x": 875,
+          "y": 1775,
+          "rot": 0,
+          "f": false
+        }
+      ],
+      "ext": {
+        "rotting": false,
+        "sticky": false
+      },
+      "startTime": 1798000002000
+    },
+    "notes": [
+      {
+        "text": "sky",
+        "color": "#ffffff",
+        "align": "center",
+        "region": [
+          [1, 2],
+          [30, 40]
+        ],
+        "scale": 1,
+        "id": 0
+      }
+    ]
+  },
+  "file": "UkVKSUdHSUXrBAAAeyJyb29tIjp7ImlkIjoic29sb34wMTIzNDU2Nzg5YWIiLCJtYWRlQXQiOjE3OTgwMDAwMDAwMDAsInBpY3R1cmVzIjpbInNvbG8tMDEyMzQ1Njc4OWFiLTAucG5nIl0sImJhZ3MiOltdLCJoZWxkQmFjayI6W10sImZhY3RzIjp7ImJvYXJkV2lkdGgiOjM1NTAsImJvYXJkSGVpZ2h0IjoyNjUwLCJuYW1lIjoiVmVzcGVyIiwic2VlZCI6MzI3NjgsImppdHRlciI6IjAuMTUiLCJ0YWJTaXplIjoiMC4xIiwiY29ybmVySml0dGVyIjoiMC4xNSIsImZha2VFZGdlIjpmYWxzZSwiemlnemFnIjpmYWxzZSwibm9lZGdlIjpmYWxzZSwic3F1YXJlIjpmYWxzZSwicm90YXRpb24iOmZhbHNlLCJmbGlwcGluZyI6ZmFsc2UsImhpZGVQcmV2aWV3IjpmYWxzZSwibm9sb2NrdW5sb2NrIjpmYWxzZSwibm9tdWx0aXNlbGVjdCI6ZmFsc2UsIm5vcmVjdHNlbGVjdCI6ZmFsc2UsIm5vc3RhY2siOmZhbHNlLCJzZXRzIjpbeyJpbWFnZSI6InNvbG8tMDEyMzQ1Njc4OWFiLTAucG5nIiwid2lkdGgiOjIyNTAsImhlaWdodCI6MTUwMCwiaW1hZ2VXaWR0aCI6NjAwLCJpbWFnZUhlaWdodCI6NDAwLCJjb2xzIjozLCJyb3dzIjoyLCJ4ZiI6WzEsMCwwLDAsMSwwXX1dLCJncm91cHMiOlt7ImlkIjowLCJpZHMiOltdLCJpbmRpY2VzIjpbMF0sInNldCI6MCwieCI6ODc1LCJ5Ijo4NzUsInJvdCI6MCwiZiI6ZmFsc2V9LHsiaWQiOjUsImlkcyI6W10sImluZGljZXMiOls1XSwic2V0IjowLCJ4IjoyNjc1LCJ5IjoxNzc1LCJyb3QiOjAsImYiOmZhbHNlfSx7ImlkIjoxLCJpZHMiOltdLCJpbmRpY2VzIjpbMV0sInNldCI6MCwieCI6MTc3NSwieSI6ODc1LCJyb3QiOjAsImYiOmZhbHNlfSx7ImlkIjo0LCJpZHMiOltdLCJpbmRpY2VzIjpbNF0sInNldCI6MCwieCI6MTc3NSwieSI6MTc3NSwicm90IjowLCJmIjpmYWxzZX0seyJpZCI6MiwiaWRzIjpbXSwiaW5kaWNlcyI6WzJdLCJzZXQiOjAsIngiOjcwMCwieSI6ODAwLCJyb3QiOjAsImYiOmZhbHNlfSx7ImlkIjozLCJpZHMiOltdLCJpbmRpY2VzIjpbM10sInNldCI6MCwieCI6ODc1LCJ5IjoxNzc1LCJyb3QiOjAsImYiOmZhbHNlfV0sImV4dCI6eyJyb3R0aW5nIjpmYWxzZSwic3RpY2t5IjpmYWxzZX0sInN0YXJ0VGltZSI6MTc5ODAwMDAwMjAwMH0sIm5vdGVzIjpbeyJ0ZXh0Ijoic2t5IiwiY29sb3IiOiIjZmZmZmZmIiwiYWxpZ24iOiJjZW50ZXIiLCJyZWdpb24iOltbMSwyXSxbMzAsNDBdXSwic2NhbGUiOjEsImlkIjowfV19LCJmaWxlcyI6W3sidHlwZSI6ImltYWdlL3BuZyIsInNpemUiOjV9XX1zdGlsbA=="
+}
