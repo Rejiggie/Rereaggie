@@ -1,0 +1,61 @@
+<rejiggie-dialog
+  [(visible)]="visible"
+  styleClass="w-[min(34rem,95vw)]"
+  contentStyleClass="flex flex-col gap-3"
+  header="Welcome to Re:reaggie"
+  i18n-header="@@welcome.title"
+>
+  <div class="flex min-h-0 flex-col gap-3 overflow-y-auto max-sm:text-sm" data-testid="welcome">
+    <rejiggie-language-select
+      class="shrink-0 sm:w-56 sm:self-end"
+      [language]="language"
+      (chosen)="chooseLanguage($event)"
+    />
+    <p i18n="@@welcome.intro">
+      Re:reaggie is another way to play on jiggie.fun. You join the same rooms and meet the same people, only
+      the page you play on is new. It's also a sneak preview of Re:jiggie, a new puzzle game inspired by
+      jiggie.fun that is still being made.
+    </p>
+    <div
+      class="flex gap-2 rounded border border-(--p-content-border-color) bg-(--p-surface-900) p-3"
+      data-testid="welcome-account"
+    >
+      <fa-icon class="text-(--p-primary-color)" [icon]="accountIcon" [fixedWidth]="true" />
+      <p i18n="@@welcome.account">
+        <strong>Your jiggie.fun account works here too.</strong> Press the setup button at the bottom of
+        jiggie.fun, choose "Export All Setups to Clipboard" to copy your key, and fill it in on the
+        <a
+          class="font-bold text-(--p-primary-color) underline"
+          [routerLink]="accountPath"
+          (click)="visible.set(false)"
+          >Account page</a
+        >.
+      </p>
+    </div>
+    <ul class="flex flex-col gap-2">
+      @for (point of points; track point.name) {
+        <li class="flex gap-2">
+          <fa-icon class="text-(--p-primary-color)" [icon]="point.icon" [fixedWidth]="true" />
+          <p>
+            <strong>{{ point.name }}</strong> {{ point.text }}
+          </p>
+        </li>
+      }
+    </ul>
+    <div
+      class="flex gap-2 rounded border border-(--p-content-border-color) bg-(--p-surface-900) p-3"
+      data-testid="welcome-bugs"
+    >
+      <fa-icon class="text-(--p-primary-color)" [icon]="bugIcon" [fixedWidth]="true" />
+      <p i18n="@@welcome.bugs">
+        <strong>Found a bug, or missing something?</strong> Leave a message in the
+        <a
+          class="font-bold text-(--p-primary-color) underline"
+          [routerLink]="feedbackPath"
+          (click)="visible.set(false)"
+          >Feedback room</a
+        >. There's also a button for it in the menu of every room.
+      </p>
+    </div>
+  </div>
+</rejiggie-dialog>
