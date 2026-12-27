@@ -1,0 +1,36 @@
+<div class="grid grid-cols-5 gap-[1cqw]" role="group" data-testid="jiggie-bingo-card">
+  @for (square of squares(); track square.at) {
+    <button
+      type="button"
+      class="relative flex aspect-square min-w-0 items-center justify-center overflow-hidden rounded-md border p-[0.6cqw] text-center text-[clamp(0.55rem,2.3cqw,1rem)] leading-tight wrap-break-word hyphens-auto"
+      [class.border-(--p-amber-400)]="square.won"
+      [class.bg-(--p-amber-400)/40]="square.won"
+      [class.border-(--p-primary-color)]="square.checked && !square.won"
+      [class.bg-(--p-primary-color)/30]="square.checked && !square.won"
+      [class.border-(--p-content-border-color)]="!square.checked"
+      [class.outline-2]="chosen() === square.at"
+      [class.outline-(--p-primary-color)]="chosen() === square.at"
+      [class.cursor-pointer]="chosen() !== undefined"
+      [disabled]="chosen() === undefined"
+      [attr.aria-pressed]="chosen() === undefined ? null : chosen() === square.at"
+      [attr.data-checked]="square.checked ? '' : null"
+      [attr.data-won]="square.won ? '' : null"
+      (click)="picked.emit(square.at)"
+    >
+      @if (square.checked) {
+        <fa-icon
+          [icon]="['fas', 'check']"
+          class="pointer-events-none absolute text-[12cqw] opacity-25"
+          [class.text-(--p-amber-400)]="square.won"
+          [class.text-(--p-primary-color)]="!square.won"
+          aria-hidden="true"
+        />
+      }
+      <span class="relative max-w-full">{{ square.condition }}</span>
+    </button>
+  } @empty {
+    <p class="col-span-full" data-testid="jiggie-bingo-empty" i18n="@@jiggieBingo.empty">
+      There are no squares for this card right now.
+    </p>
+  }
+</div>

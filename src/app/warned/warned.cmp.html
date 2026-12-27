@@ -1,0 +1,23 @@
+@if (warning(); as told) {
+  <rejiggie-room-door alert>
+    <h2 id="room-door" class="text-2xl font-bold">
+      @if (told.ban) {
+        <ng-container i18n="@@jiggieWarned.banned">You are banned from jiggie.fun</ng-container>
+      } @else {
+        <ng-container i18n="@@jiggieWarned.warned">You got a warning from jiggie.fun</ng-container>
+      }
+    </h2>
+    <p class="whitespace-pre-line text-lg">{{ told.reason }}</p>
+    @if (told.ban) {
+      <p class="text-(--p-text-muted-color)">
+        @if (until(); as time) {
+          <ng-container i18n="@@jiggieWarned.ends">It ends {{ time }}.</ng-container>
+        } @else {
+          <ng-container i18n="@@jiggieWarned.never">It's permanent.</ng-container>
+        }
+      </p>
+    } @else {
+      <button pButton type="button" (click)="heed()" i18n="@@jiggieWarned.understood">I understand</button>
+    }
+  </rejiggie-room-door>
+}
