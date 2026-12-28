@@ -1,0 +1,39 @@
+<section class="flex flex-col gap-2" data-testid="jiggie-help">
+  <h3 class="j-label" i18n="@@jiggieHelp.title">Only in these rooms</h3>
+  <dl>
+    @if (hasServer()) {
+      <dt i18n="@@jiggieHelp.commandsKey"><kbd>/help</kbd></dt>
+      <dd i18n="@@jiggieHelp.commands">
+        Type it in the chat to see what else you can type there. The answers are in English.
+      </dd>
+      <dt i18n="@@jiggieHelp.hiddenKey"><kbd>||words||</kbd></dt>
+      <dd i18n="@@jiggieHelp.hidden">
+        A spoiler. The words stay hidden in the chat until somebody points at them or taps them.
+      </dd>
+    }
+    @if (byTouch()) {
+      <dt i18n="@@jiggieHelp.tapKey">Tap a piece</dt>
+      <dd i18n="@@jiggieHelp.tap">Turn it right, in a room where pieces turn.</dd>
+    } @else {
+      <dt i18n="@@jiggieHelp.clickKey">Click a piece</dt>
+      <dd i18n="@@jiggieHelp.click">Turn it left, in a room where pieces turn.</dd>
+      <dt i18n="@@jiggieHelp.blockKey"><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + click</dt>
+      <dd i18n="@@jiggieHelp.block">Flip all the selected pieces as one.</dd>
+    }
+    <dt i18n="@@room.addArea">Add an area</dt>
+    <dd i18n="@@jiggieHelp.note">
+      Drag on the board to draw one. The button on it lets you write a note or pick a color.
+    </dd>
+    @if (!byTouch()) {
+      <dt i18n="@@jiggieHelp.camera1Key"><kbd>Home</kbd>, <kbd>End</kbd></dt>
+      <dd i18n="@@jiggieHelp.camera1">See the whole table, or all the pieces.</dd>
+      <dt><kbd>+</kbd>, <kbd>-</kbd></dt>
+      <dd i18n="@@help.wheel">Zoom in and out.</dd>
+      <dt i18n="@@jiggieHelp.camera2Key">
+        <kbd>Shift</kbd> + <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>
+        <kbd>Z</kbd> <kbd>X</kbd> <kbd>C</kbd>
+      </dt>
+      <dd i18n="@@jiggieHelp.camera2">Go to that part of the table, as the letters lie on the keyboard.</dd>
+    }
+  </dl>
+</section>
