@@ -172,6 +172,7 @@
     "jiggieReview.nobody": "Teraz nikt na jiggie.fun nie może sprawdzić twoich obrazów. Spróbuj później.",
     "jiggieReview.queue": "Czekamy, aż jiggie.fun sprawdzi twoje obrazy. Przed tobą: {$count}",
     "jiggieReview.checking": "jiggie.fun sprawdza twoje obrazy.",
+    "jiggieSolo.unsaved": "Twoja przeglądarka nie może zapisać tych puzzli. To, co teraz zrobisz, przepadnie po zamknięciu tej karty.",
     "jiggieWarned.banned": "Masz bana na jiggie.fun",
     "jiggieWarned.warned": "Masz ostrzeżenie od jiggie.fun",
     "jiggieWarned.ends": "Ban kończy się {$INTERPOLATION}.",

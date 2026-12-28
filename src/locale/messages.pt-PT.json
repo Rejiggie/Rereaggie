@@ -172,6 +172,7 @@
     "jiggieReview.nobody": "Neste momento ninguém no jiggie.fun pode verificar as tuas imagens. Tenta mais tarde.",
     "jiggieReview.queue": "À espera que o jiggie.fun verifique as tuas imagens. À tua frente: {$count}",
     "jiggieReview.checking": "O jiggie.fun está a verificar as tuas imagens.",
+    "jiggieSolo.unsaved": "O teu navegador não consegue guardar este puzzle. O que fizeres agora perde-se quando fechares este separador.",
     "jiggieWarned.banned": "Tens um banimento no jiggie.fun",
     "jiggieWarned.warned": "Recebeste um aviso do jiggie.fun",
     "jiggieWarned.ends": "O banimento termina {$INTERPOLATION}.",

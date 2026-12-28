@@ -172,6 +172,7 @@
     "jiggieReview.nobody": "Al momento nessuno su jiggie.fun può controllare le tue immagini. Riprova più tardi.",
     "jiggieReview.queue": "In attesa che jiggie.fun controlli le tue immagini. Davanti a te: {$count}",
     "jiggieReview.checking": "jiggie.fun sta controllando le tue immagini.",
+    "jiggieSolo.unsaved": "Il tuo browser non riesce a salvare questo puzzle. Quello che fai ora andrà perso quando chiudi questa scheda.",
     "jiggieWarned.banned": "Hai un ban da jiggie.fun",
     "jiggieWarned.warned": "Hai ricevuto un avviso da jiggie.fun",
     "jiggieWarned.ends": "Il ban finisce {$INTERPOLATION}.",

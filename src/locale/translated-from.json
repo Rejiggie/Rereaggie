@@ -170,6 +170,7 @@
   "jiggieReview.nobody": "Nobody at jiggie.fun can check your pictures right now. Try again later.",
   "jiggieReview.queue": "Waiting for jiggie.fun to check your pictures. Ahead of you: {$count}",
   "jiggieReview.checking": "jiggie.fun is checking your pictures.",
+  "jiggieSolo.unsaved": "Your browser can't save this puzzle. What you do now is gone once you close this tab.",
   "jiggieWarned.banned": "You are banned from jiggie.fun",
   "jiggieWarned.warned": "You got a warning from jiggie.fun",
   "jiggieWarned.ends": "It ends {$INTERPOLATION}.",

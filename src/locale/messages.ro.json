@@ -172,6 +172,7 @@
     "jiggieReview.nobody": "Acum nu e nimeni la jiggie.fun care să-ți verifice imaginile. Încearcă mai târziu.",
     "jiggieReview.queue": "Așteptăm ca jiggie.fun să-ți verifice imaginile. Înaintea ta: {$count}",
     "jiggieReview.checking": "jiggie.fun îți verifică imaginile.",
+    "jiggieSolo.unsaved": "Browserul tău nu poate salva acest puzzle. Ce faci acum se pierde când închizi fila.",
     "jiggieWarned.banned": "Ai ban pe jiggie.fun",
     "jiggieWarned.warned": "Ai primit un avertisment de la jiggie.fun",
     "jiggieWarned.ends": "Banul se termină {$INTERPOLATION}.",

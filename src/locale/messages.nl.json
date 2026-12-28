@@ -172,6 +172,7 @@
     "jiggieReview.nobody": "Er is nu niemand bij jiggie.fun die je afbeeldingen kan controleren. Probeer het later opnieuw.",
     "jiggieReview.queue": "Wachten tot jiggie.fun je afbeeldingen controleert. Wachtenden voor je: {$count}",
     "jiggieReview.checking": "jiggie.fun controleert je afbeeldingen.",
+    "jiggieSolo.unsaved": "Je browser kan deze puzzel niet bewaren. Wat je nu doet, ben je kwijt als je dit tabblad sluit.",
     "jiggieWarned.banned": "Je bent gebannen van jiggie.fun",
     "jiggieWarned.warned": "Je hebt een waarschuwing van jiggie.fun",
     "jiggieWarned.ends": "De ban eindigt {$INTERPOLATION}.",

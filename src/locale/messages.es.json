@@ -172,6 +172,7 @@
     "jiggieReview.nobody": "Ahora mismo nadie en jiggie.fun puede revisar tus imágenes. Inténtalo más tarde.",
     "jiggieReview.queue": "Esperando a que jiggie.fun revise tus imágenes. Delante de ti: {$count}",
     "jiggieReview.checking": "jiggie.fun está revisando tus imágenes.",
+    "jiggieSolo.unsaved": "Tu navegador no puede guardar este puzle. Lo que hagas ahora se perderá al cerrar esta pestaña.",
     "jiggieWarned.banned": "jiggie.fun te ha baneado",
     "jiggieWarned.warned": "Tienes una advertencia de jiggie.fun",
     "jiggieWarned.ends": "El baneo termina {$INTERPOLATION}.",

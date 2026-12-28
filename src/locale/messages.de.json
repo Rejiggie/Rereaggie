@@ -172,6 +172,7 @@
     "jiggieReview.nobody": "Gerade kann niemand bei jiggie.fun deine Bilder prüfen. Versuch es später noch einmal.",
     "jiggieReview.queue": "Warten, bis jiggie.fun deine Bilder prüft. Vor dir: {$count}",
     "jiggieReview.checking": "jiggie.fun prüft deine Bilder.",
+    "jiggieSolo.unsaved": "Dein Browser kann dieses Puzzle nicht speichern. Was du jetzt machst, ist weg, sobald du diesen Tab schließt.",
     "jiggieWarned.banned": "Du bist von jiggie.fun gebannt",
     "jiggieWarned.warned": "Du hast eine Warnung von jiggie.fun",
     "jiggieWarned.ends": "Der Bann endet {$INTERPOLATION}.",

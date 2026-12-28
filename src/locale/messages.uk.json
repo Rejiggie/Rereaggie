@@ -172,6 +172,7 @@
     "jiggieReview.nobody": "Зараз на jiggie.fun нікому перевірити твої картинки. Спробуй пізніше.",
     "jiggieReview.queue": "Твої картинки чекають на перевірку jiggie.fun. Перед тобою: {$count}",
     "jiggieReview.checking": "jiggie.fun перевіряє твої картинки.",
+    "jiggieSolo.unsaved": "Браузер не може зберегти цей пазл. Усе, що ти зараз робиш, зникне, коли закриєш вкладку.",
     "jiggieWarned.banned": "Тебе забанено на jiggie.fun",
     "jiggieWarned.warned": "Тобі прийшло попередження від jiggie.fun",
     "jiggieWarned.ends": "Закінчиться {$INTERPOLATION}.",
