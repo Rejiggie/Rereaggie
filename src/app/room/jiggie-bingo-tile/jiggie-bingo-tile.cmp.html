@@ -1,0 +1,34 @@
+<rejiggie-tile
+  label="Bingo"
+  i18n-label="@@bingo.title"
+  [icon]="icon"
+  [text]="lines().length ? '' + lines().length : undefined"
+  [good]="lines().length > 0"
+  popupWidth="30rem"
+>
+  <section class="j-panel flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto" data-testid="jiggie-bingo-tile">
+    @if (card(); as held) {
+      <rereaggie-jiggie-card [grid]="held.grid" />
+    }
+    @if (mayAsk()) {
+      <button
+        pButton
+        type="button"
+        size="small"
+        severity="secondary"
+        class="self-start"
+        (click)="ask()"
+        i18n="@@jiggieLive.lookAtCard"
+      >
+        Check my card now
+      </button>
+    }
+    <a
+      class="text-sm text-(--p-primary-color) underline"
+      [routerLink]="bingoPath"
+      target="_blank"
+      i18n="@@jiggieBingo.toCard"
+      >Your card and avatar</a
+    >
+  </section>
+</rejiggie-tile>

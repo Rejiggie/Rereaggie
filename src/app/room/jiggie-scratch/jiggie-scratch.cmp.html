@@ -1,0 +1,82 @@
+<rejiggie-dialog
+  [(visible)]="open"
+  styleClass="w-[min(40rem,96vw)]"
+  header="Scratch card"
+  i18n-header="@@card.title"
+>
+  <div class="flex flex-col gap-3" data-testid="jiggie-scratch">
+    <div class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
+      <div
+        class="mx-auto grid w-full max-w-90 grid-cols-3 self-center rounded-lg bg-(--p-pink-900) p-2"
+        data-testid="card-fields"
+      >
+        @for (field of fields(); track field.key) {
+          <rejiggie-card-field
+            [attr.data-testid]="'card-field-' + field.at"
+            [at]="field.at"
+            [gold]="field.gold"
+            [picture]="field.picture"
+            [label]="field.label"
+            [live]="playing() && !waiting()"
+            [idle]="field.idle"
+            [waits]="field.waits"
+            [answer]="waiting()"
+            (opened)="scratch(field.at)"
+            (scratched)="rasp()"
+          />
+        }
+      </div>
+      <ul
+        class="flex flex-col gap-1 self-center"
+        aria-label="What you can win"
+        i18n-aria-label="@@card.pays"
+        data-testid="card-rewards"
+      >
+        @for (prize of prizes(); track prize.end) {
+          <li
+            class="flex min-h-7 items-center gap-1 rounded px-2"
+            [class.bg-(--p-content-hover-background)]="prize.won"
+            [class.font-bold]="prize.won"
+            [attr.data-prize]="prize.end"
+          >
+            @for (picture of prize.pictures; track $index) {
+              @if (picture.face === 'gold') {
+                <rejiggie-gold-piece class="-my-1 size-7" [attr.aria-label]="picture.name" />
+              } @else {
+                <img
+                  class="h-5 w-auto [image-rendering:pixelated]"
+                  [src]="picture.url"
+                  [alt]="picture.name"
+                />
+              }
+            }
+            <span class="ml-auto pl-3 tabular-nums">{{ prize.pays }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+    <p class="min-h-6 text-center font-bold" role="status" data-testid="card-status">{{ status() }}</p>
+    <div class="flex items-center justify-between gap-3">
+      <span title="Your points" i18n-title="@@layout.points">
+        <rejiggie-price class="text-xl" [points]="balance()" data-testid="card-balance" />
+      </span>
+      <button
+        pButton
+        type="button"
+        size="small"
+        [class.invisible]="playing()"
+        [disabled]="waiting()"
+        [rejiggieBarred]="closed()"
+        (click)="buy()"
+        data-testid="card-buy"
+      >
+        @if (ticket()) {
+          <span i18n="@@card.again">Another one</span>
+        } @else {
+          <span i18n="@@card.buy">Buy a card</span>
+        }
+        <rejiggie-price [points]="price" />
+      </button>
+    </div>
+  </div>
+</rejiggie-dialog>
