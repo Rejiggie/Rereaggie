@@ -1,0 +1,31 @@
+@if (said().announcement; as text) {
+  @if (isHidden()) {
+    <button
+      type="button"
+      class="mx-4 mt-3 flex cursor-pointer items-center gap-2 text-sm text-(--p-primary-color) underline"
+      (click)="show()"
+    >
+      <fa-icon [icon]="horn" [fixedWidth]="true" />
+      <ng-container i18n="@@jiggieLobby.showAnnouncement">Show the announcement</ng-container>
+    </button>
+  } @else {
+    <section
+      class="mx-4 mt-3 flex items-start gap-3 rounded border border-(--p-primary-color) p-3"
+      data-testid="site-announcement"
+      aria-label="Announcement"
+      i18n-aria-label="@@jiggieLobby.announcement"
+    >
+      <fa-icon [icon]="horn" [fixedWidth]="true" class="text-(--p-primary-color)" />
+      <div class="min-w-0 grow wrap-anywhere [&_a]:underline" [innerHTML]="text"></div>
+      <button
+        type="button"
+        class="j-icon-button j-small shrink-0 cursor-pointer"
+        (click)="hide()"
+        aria-label="Hide"
+        i18n-aria-label="@@jiggieLobby.hideAnnouncement"
+      >
+        <fa-icon [icon]="close" [fixedWidth]="true" />
+      </button>
+    </section>
+  }
+}

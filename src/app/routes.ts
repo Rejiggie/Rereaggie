@@ -1,5 +1,10 @@
 import { Route } from '@angular/router';
 
+const lobby: Route = {
+  path: '',
+  loadComponent: () => import('./lobby/jiggie-lobby.p').then(m => m.JiggieLobbyPage),
+};
+
 const framed: Route = {
   path: '',
   loadComponent: () => import('./frame/frame.p').then(m => m.FramePage),
@@ -28,12 +33,12 @@ const clone: Route = {
   loadComponent: () => import('rejiggie-client/pages/clone/clone.p').then(m => m.ClonePage),
 };
 
-export const appRoutes: Route[] = [framed, studio, clone, { path: '**', redirectTo: 'rules' }];
+export const appRoutes: Route[] = [lobby, framed, studio, clone, { path: '**', redirectTo: '' }];
 
 export const pageAt: (address: string) => Route | undefined = () => {
   const [, path] = /^#\/([^?#]+)/.exec(location.hash) ?? [];
 
-  if (!path) return framed;
+  if (!path) return lobby;
   if (path === studio.path) return undefined;
   if (path.startsWith('clone/')) return clone;
 

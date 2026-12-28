@@ -1,0 +1,72 @@
+<rejiggie-front-page
+  isLong
+  tagline="Re:reaggie. For fun."
+  i18n-tagline="@@jiggieLobby.tagline"
+  [isReady]="tab() !== 'rooms' || isListAnswered()"
+>
+  @if (counts(); as said) {
+    <rereaggie-site-announcement [said]="said" />
+  }
+
+  @if (refused(); as line) {
+    <p class="mx-4 mt-3 text-(--p-red-400)" role="alert" data-testid="jiggie-refused">{{ line }}</p>
+  }
+
+  <p-tabs class="j-nav-switch lg:mx-4" [value]="tab()" (valueChange)="onTab($event)" [lazy]="true">
+    <p-tablist class="mt-4 mb-2">
+      <p-tab value="rooms">
+        <fa-icon [icon]="['fas', 'cube']" [fixedWidth]="true" />
+        <ng-container i18n="@@lobby.publicRooms">Public rooms</ng-container>
+      </p-tab>
+      <p-tab value="new">
+        <fa-icon [icon]="['fas', 'square-plus']" [fixedWidth]="true" />
+        <ng-container i18n="@@lobby.newRoom">New room</ng-container>
+      </p-tab>
+    </p-tablist>
+    <p-tabpanels class="border border-(--p-surface-800) shadow-(--glow) lg:rounded">
+      <p-tabpanel value="rooms">
+        @if (opened().has('rooms') && !refused()) {
+          <rejiggie-room-list
+            class="@container block"
+            showsAll
+            canRefresh
+            [isBesideMascots]="mascots.takeRoom()"
+          >
+            <form slot="choices" class="min-w-0 max-sm:basis-full" (ngSubmit)="showKey()">
+              <input
+                pInputText
+                id="jiggie-key"
+                name="jiggie-key"
+                class="w-full sm:w-60"
+                autocomplete="off"
+                placeholder="Key for hidden rooms"
+                i18n-placeholder="@@jiggieLobby.key"
+                aria-label="Key for hidden rooms"
+                i18n-aria-label="@@jiggieLobby.key"
+                [maxlength]="keyLimit"
+                [(ngModel)]="typedKey"
+                (change)="showKey()"
+              />
+            </form>
+          </rejiggie-room-list>
+        }
+      </p-tabpanel>
+      <p-tabpanel value="new">
+        @if (opened().has('new')) {
+          <rereaggie-new-jiggie-room />
+        }
+      </p-tabpanel>
+    </p-tabpanels>
+  </p-tabs>
+</rejiggie-front-page>
+
+<rejiggie-footer />
+
+@if (tab() === 'rooms') {
+  <rejiggie-season-banner />
+}
+@if (banner()?.banner()) {
+  <div class="h-(--j-banner) min-h-12"></div>
+}
+
+<rereaggie-warned />
