@@ -1,0 +1,151 @@
+<rejiggie-tabletop
+  class="fixed inset-0"
+  [class.invisible]="!!reaggie.problem() || screened() || failed() || !layout.boardShown()"
+  [shown]="layout.boardShown()"
+  [covered]="layout.covered()"
+  [panels]="layout.panelRects()"
+/>
+
+@if (reaggie.problem(); as problem) {
+  <div
+    class="j-backdrop fixed inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center"
+    role="alert"
+  >
+    <p class="max-w-md text-lg">
+      <ng-container i18n="@@jiggie.unsupported">This jiggie.fun room can't be shown here yet:</ng-container
+      >&ngsp;<ng-container i18n="@@jiggie.unsupportedReason">{problem, select,
+        empty {there's no puzzle in it.}
+        other {its pieces have a shape this page can't show.}
+      }</ng-container>
+    </p>
+    <a [routerLink]="home" class="text-(--p-primary-color) underline" i18n="@@jiggie.unsupportedOverview"
+      >Back to overview</a
+    >
+  </div>
+} @else if (screened()) {
+  <div
+    class="j-backdrop fixed inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center"
+    role="status"
+  >
+    <p class="max-w-md text-lg">
+      @if (refused()) {
+        {{ refused() }}
+      } @else if (reaggie.said(); as said) {
+        <ng-container i18n="@@jiggie.closedSaying">jiggie.fun doesn't let you in: {{ said }}</ng-container>
+      } @else {
+        <ng-container i18n="@@jiggie.lost">Connection lost. Trying again…</ng-container>
+      }
+    </p>
+    @if (retrying()) {
+      <a [routerLink]="home" class="text-(--p-primary-color) underline" i18n="@@jiggie.failedOverview"
+        >Back to overview</a
+      >
+    }
+  </div>
+} @else if (failed()) {
+  <rejiggie-room-door alert>
+    <p id="room-door" class="text-lg">
+      @if (refused()) {
+        {{ refused() }}
+      } @else if (reaggie.said() === notSignedIn) {
+        <ng-container i18n="@@jiggieLogin.needed"
+          >This room is only for players who signed in with Twitch or Discord.</ng-container
+        >
+        @if (!signIn) {
+          <ng-container i18n="@@jiggieLogin.there">You can only do that on jiggie.fun itself.</ng-container>
+        }
+      } @else if (reaggie.said() === soloElsewhere) {
+        <ng-container i18n="@@jiggieSolo.elsewhere"
+          >This puzzle is open in another tab. Close it there, then reload this page.</ng-container
+        >
+      } @else if (reaggie.said() === soloUnread) {
+        <ng-container i18n="@@jiggieSolo.unread"
+          >Your browser couldn't read this puzzle. Reload the page to try again.</ng-container
+        >
+      } @else if (reaggie.said(); as said) {
+        <ng-container i18n="@@jiggie.closedSaying">jiggie.fun doesn't let you in: {{ said }}</ng-container>
+      } @else if (isLive) {
+        <ng-container i18n="@@jiggieLive.failed">Can't open this room.</ng-container>
+      } @else {
+        <ng-container i18n="@@jiggie.failed">Can't open this room. Is the local server running?</ng-container>
+      }
+    </p>
+    @if (signIn && reaggie.said() === notSignedIn) {
+      <a [href]="signIn" class="text-(--p-primary-color) underline" i18n="@@jiggieLogin.signIn">Sign in</a>
+    }
+  </rejiggie-room-door>
+} @else if (tabletop.stage() === 'drawing') {
+  <rejiggie-loading-screen stage="drawing" animate.leave="pointer-events-none opacity-0" />
+} @else if (tabletop.loading()) {
+  <rejiggie-loading-screen
+    label="Opening the jiggie.fun room…"
+    i18n-label="@@jiggie.loading"
+    animate.leave="pointer-events-none opacity-0"
+  />
+}
+
+@if (!failed() && !shut()) {
+  @if (!reaggie.problem() && !screened() && layout.boardShown()) {
+    <rereaggie-board-things />
+    <rereaggie-board-effects />
+    <rejiggie-board-fun class="fixed inset-0" [unit]="unit()" />
+  }
+
+  @if (lost() && !screened()) {
+    <div
+      class="pointer-events-none fixed inset-x-0 top-17 z-50 max-sm:top-30 flex justify-center px-3 text-center"
+      role="status"
+    >
+      <span class="rounded-sm bg-(--p-content-background) px-3 py-2 text-sm shadow-md">
+        @if (room.awayTooLong()) {
+          {{ awayTooLong }}
+        } @else {
+          <ng-container i18n="@@jiggie.lostPlaying">Connection lost. You can keep playing.</ng-container>
+        }
+      </span>
+    </div>
+  }
+
+  <rejiggie-room-panels [roomId]="roomId" />
+
+  <rereaggie-host-tools />
+
+  <rereaggie-board-poll />
+
+  <rereaggie-follow-requests />
+
+  @defer (when scratchCard.open()) {
+    <rereaggie-jiggie-scratch />
+  }
+  @defer (when report.asked(); prefetch on idle) {
+    <rejiggie-report-room #reportDialog [roomId]="roomId" [rules]="rules" />
+  }
+  @defer (when follow.asked()) {
+    <rereaggie-follow-player #followDialog />
+  }
+  @defer (when mute.asked()) {
+    <rereaggie-mute-player #muteDialog />
+  }
+}
+
+<rereaggie-warned [askAgain]="warned()" (heeded)="reload()" />
+
+@if (shut()) {
+  <rejiggie-room-door alert>
+    <p id="room-door" class="text-lg">
+      @if (room.deleted()) {
+        <ng-container i18n="@@room.deleted">This room was deleted.</ng-container>
+      } @else if (reaggie.said() && reaggie.said() !== 'Banned') {
+        <ng-container i18n="@@jiggie.closedSaying"
+          >jiggie.fun doesn't let you in: {{ reaggie.said() }}</ng-container
+        >
+      } @else if (reaggie.said()) {
+        <ng-container i18n="@@jiggie.banned"
+          >You were removed from this room and can't come back.</ng-container
+        >
+      } @else {
+        <ng-container i18n="@@jiggie.closed">You were disconnected from this room.</ng-container>
+      }
+    </p>
+  </rejiggie-room-door>
+}
