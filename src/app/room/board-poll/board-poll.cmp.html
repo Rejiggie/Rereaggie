@@ -1,0 +1,23 @@
+<rejiggie-dialog
+  [(visible)]="visible"
+  styleClass="w-[min(26rem,95vw)]"
+  header="New poll"
+  i18n-header="@@polls.new"
+>
+  <form class="flex flex-col gap-3" (ngSubmit)="draw()" data-testid="board-poll">
+    <rejiggie-poll-fields [(question)]="question" [(answers)]="answers" [longestQuestion]="longestQuestion" />
+    <p class="text-xs text-(--p-text-muted-color)" i18n="@@jiggiePoll.drawHint">
+      Next you draw an area on the board for each answer.
+    </p>
+    <button
+      pButton
+      type="submit"
+      size="small"
+      class="self-end"
+      [rejiggieBarred]="lack()"
+      i18n="@@jiggiePoll.draw"
+    >
+      Draw the areas
+    </button>
+  </form>
+</rejiggie-dialog>

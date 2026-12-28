@@ -1,0 +1,10 @@
+@for (run of texts(); track run) {
+  <span
+    class="j-running-text absolute text-white"
+    data-testid="running-text"
+    [style.top]="run.top"
+    [style.font-size]="run.size"
+    (animationend)="ended(run)"
+    >{{ run.text }}</span
+  >
+}

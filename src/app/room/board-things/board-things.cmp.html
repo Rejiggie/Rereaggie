@@ -1,0 +1,61 @@
+<div #plane class="absolute top-0 left-0 origin-top-left">
+  @for (box of boxes(); track box.key) {
+    @let shift = tabs()[$index];
+    <div
+      class="absolute box-border border-[length:calc(2px*var(--inv))] border-dashed"
+      data-testid="board-thing"
+      [style.left.px]="box.x"
+      [style.top.px]="box.y"
+      [style.width.px]="box.w"
+      [style.height.px]="box.h"
+      [style.border-color]="box.tint"
+      [style.background-color]="box.fill"
+    >
+      <span
+        class="absolute top-0 left-0 m-1 origin-top-left [transform:scale(var(--inv))]"
+        [class]="areaTab"
+        [style.left.px]="shift?.x"
+        [style.top.px]="shift?.y"
+        [style.max-width]="'calc((' + box.w + 'px - 8px) / var(--inv) - 4px)'"
+        [title]="box.text"
+      >
+        <span class="truncate font-semibold">{{ box.text }}</span>
+        @if (box.votes !== undefined) {
+          <span class="tabular-nums" [style.color]="box.tint" data-testid="votes">{{ box.votes }}</span>
+        }
+      </span>
+    </div>
+  }
+  @for (kitten of kittens(); track $index; let at = $index) {
+    <button
+      type="button"
+      class="pointer-events-auto absolute -translate-1/2 cursor-grab touch-none [image-rendering:pixelated] active:cursor-grabbing"
+      data-testid="kitten"
+      [style.left.px]="kitten.x"
+      [style.top.px]="kitten.y"
+      [style.width]="kittenSide()"
+      [style.height]="kittenSide()"
+      [style.background]="emojiCatPicture"
+      aria-label="Kitten to vote with"
+      i18n-aria-label="@@jiggieBoard.kitten"
+      (pointerdown)="hold($event, at)"
+      (pointermove)="move($event, at)"
+      (pointerup)="release(at)"
+      (pointercancel)="release(at)"
+    ></button>
+  }
+</div>
+
+@if (question(); as asked) {
+  <p
+    #asked
+    class="j-panel absolute inset-x-0 top-20 mx-auto w-fit max-w-[90vw] text-center"
+    role="status"
+    data-testid="poll-question"
+  >
+    <span class="font-bold">{{ asked }}</span>
+    <span class="block text-xs text-(--p-text-muted-color)" i18n="@@jiggieBoard.pollHint"
+      >Drag a kitten to your answer.</span
+    >
+  </p>
+}

@@ -1,0 +1,20 @@
+.j-running-text {
+  white-space: nowrap;
+  text-shadow:
+    -1px -1px 0 black,
+    1px -1px 0 black,
+    -1px 1px 0 black,
+    1px 1px 0 black;
+  animation: j-running-text 5s linear 3;
+}
+
+@keyframes j-running-text {
+  from {
+    left: 100%;
+  }
+
+  to {
+    left: 0;
+    transform: translateX(-100%);
+  }
+}
