@@ -236,6 +236,7 @@
     "jiggieHelp.camera2Key": "{$START_TAG_KBD}Shift{$CLOSE_TAG_KBD} + {$START_TAG_KBD}Q{$CLOSE_TAG_KBD} {$START_TAG_KBD}W{$CLOSE_TAG_KBD} {$START_TAG_KBD}E{$CLOSE_TAG_KBD} {$START_TAG_KBD}A{$CLOSE_TAG_KBD} {$START_TAG_KBD}S{$CLOSE_TAG_KBD} {$START_TAG_KBD}D{$CLOSE_TAG_KBD} {$START_TAG_KBD}Z{$CLOSE_TAG_KBD} {$START_TAG_KBD}X{$CLOSE_TAG_KBD} {$START_TAG_KBD}C{$CLOSE_TAG_KBD}",
     "jiggieHelp.camera2": "Mută la partea aceea a mesei, așa cum sunt așezate literele pe tastatură.",
     "jiggieMute.title": "Redu la tăcere pe {$name}",
+    "jiggiePast.puzzleAdded": "După acest moment s-a adăugat un puzzle.",
     "jiggiePictures.failed": "Imaginile nu au ajuns. Încearcă din nou.",
     "jiggieChat.whisperGone": "Nu mai e în cameră.",
     "jiggieNew.taken": "Există deja o cameră cu adresa aceea.",

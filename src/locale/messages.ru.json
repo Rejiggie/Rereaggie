@@ -236,6 +236,7 @@
     "jiggieHelp.camera2Key": "{$START_TAG_KBD}Shift{$CLOSE_TAG_KBD} + {$START_TAG_KBD}Q{$CLOSE_TAG_KBD} {$START_TAG_KBD}W{$CLOSE_TAG_KBD} {$START_TAG_KBD}E{$CLOSE_TAG_KBD} {$START_TAG_KBD}A{$CLOSE_TAG_KBD} {$START_TAG_KBD}S{$CLOSE_TAG_KBD} {$START_TAG_KBD}D{$CLOSE_TAG_KBD} {$START_TAG_KBD}Z{$CLOSE_TAG_KBD} {$START_TAG_KBD}X{$CLOSE_TAG_KBD} {$START_TAG_KBD}C{$CLOSE_TAG_KBD}",
     "jiggieHelp.camera2": "Ведёт к этой части стола, так же, как буквы лежат на клавиатуре.",
     "jiggieMute.title": "Заглушить игрока {$name}",
+    "jiggiePast.puzzleAdded": "После этого момента добавили пазл.",
     "jiggiePictures.failed": "Картинки не дошли. Попробуй ещё раз.",
     "jiggieChat.whisperGone": "Этого игрока уже нет в комнате.",
     "jiggieNew.taken": "Комната с таким адресом уже есть.",

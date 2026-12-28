@@ -236,6 +236,7 @@
     "jiggieHelp.camera2Key": "{$START_TAG_KBD}Shift{$CLOSE_TAG_KBD} + {$START_TAG_KBD}Q{$CLOSE_TAG_KBD}{$START_TAG_KBD}W{$CLOSE_TAG_KBD}{$START_TAG_KBD}E{$CLOSE_TAG_KBD}{$START_TAG_KBD}A{$CLOSE_TAG_KBD}{$START_TAG_KBD}S{$CLOSE_TAG_KBD}{$START_TAG_KBD}D{$CLOSE_TAG_KBD}{$START_TAG_KBD}Z{$CLOSE_TAG_KBD}{$START_TAG_KBD}X{$CLOSE_TAG_KBD}{$START_TAG_KBD}C{$CLOSE_TAG_KBD}",
     "jiggieHelp.camera2": "Go to that part of the table, as the letters lie on the keyboard.",
     "jiggieMute.title": "Mute {$name}",
+    "jiggiePast.puzzleAdded": "A puzzle was added after this moment.",
     "jiggiePictures.failed": "The pictures didn't arrive. Try again.",
     "jiggieChat.whisperGone": "They've left the room.",
     "jiggieNew.taken": "A room with that address already exists.",

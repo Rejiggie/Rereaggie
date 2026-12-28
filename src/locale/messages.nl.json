@@ -236,6 +236,7 @@
     "jiggieHelp.camera2Key": "{$START_TAG_KBD}Shift{$CLOSE_TAG_KBD} + {$START_TAG_KBD}Q{$CLOSE_TAG_KBD} {$START_TAG_KBD}W{$CLOSE_TAG_KBD} {$START_TAG_KBD}E{$CLOSE_TAG_KBD} {$START_TAG_KBD}A{$CLOSE_TAG_KBD} {$START_TAG_KBD}S{$CLOSE_TAG_KBD} {$START_TAG_KBD}D{$CLOSE_TAG_KBD} {$START_TAG_KBD}Z{$CLOSE_TAG_KBD} {$START_TAG_KBD}X{$CLOSE_TAG_KBD} {$START_TAG_KBD}C{$CLOSE_TAG_KBD}",
     "jiggieHelp.camera2": "Ga naar dat deel van de tafel, zoals de letters op het toetsenbord liggen.",
     "jiggieMute.title": "{$name} dempen",
+    "jiggiePast.puzzleAdded": "Na dit moment is er een puzzel bij gekomen.",
     "jiggiePictures.failed": "De afbeeldingen kwamen niet aan. Probeer het opnieuw.",
     "jiggieChat.whisperGone": "Die is de speelruimte uit.",
     "jiggieNew.taken": "Er bestaat al een speelruimte met dat adres.",

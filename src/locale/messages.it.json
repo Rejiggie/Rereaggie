@@ -236,6 +236,7 @@
     "jiggieHelp.camera2Key": "{$START_TAG_KBD}Maiusc{$CLOSE_TAG_KBD} + {$START_TAG_KBD}Q{$CLOSE_TAG_KBD} {$START_TAG_KBD}W{$CLOSE_TAG_KBD} {$START_TAG_KBD}E{$CLOSE_TAG_KBD} {$START_TAG_KBD}A{$CLOSE_TAG_KBD} {$START_TAG_KBD}S{$CLOSE_TAG_KBD} {$START_TAG_KBD}D{$CLOSE_TAG_KBD} {$START_TAG_KBD}Z{$CLOSE_TAG_KBD} {$START_TAG_KBD}X{$CLOSE_TAG_KBD} {$START_TAG_KBD}C{$CLOSE_TAG_KBD}",
     "jiggieHelp.camera2": "Va in quella parte del tavolo, come le lettere sono disposte sulla tastiera.",
     "jiggieMute.title": "Silenzia {$name}",
+    "jiggiePast.puzzleAdded": "Dopo questo momento è stato aggiunto un puzzle.",
     "jiggiePictures.failed": "Le immagini non sono arrivate. Riprova.",
     "jiggieChat.whisperGone": "Non è più nella stanza.",
     "jiggieNew.taken": "Esiste già una stanza con quell'indirizzo.",
