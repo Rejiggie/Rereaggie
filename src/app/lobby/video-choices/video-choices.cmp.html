@@ -1,0 +1,48 @@
+<rejiggie-switch-row
+  [inputId]="id + '-still'"
+  label="Paused until solved"
+  i18n-label="@@jiggieNew.standsStill"
+  [on]="pace().hold !== undefined"
+  (onChange)="standStill($event)"
+/>
+
+@if (pace().hold !== undefined) {
+  <video
+    #video
+    muted
+    playsinline
+    preload="auto"
+    class="max-h-40 w-full rounded bg-black object-contain"
+    aria-hidden="true"
+    (loadedmetadata)="seconds.set(video.duration)"
+  ></video>
+  <rejiggie-slider-row
+    label="Frame shown until then"
+    i18n-label="@@jiggieNew.shownUntil"
+    [shown]="holdText()"
+    [value]="pace().hold ?? 0"
+    (changed)="changed.emit({ speed: pace().speed, resets: pace().resets, hold: $event })"
+    [max]="seconds()"
+    [step]="0.04"
+  />
+} @else {
+  <rejiggie-slider-row
+    label="Speed"
+    i18n-label="@@jiggieNew.speed"
+    [shown]="speedText()"
+    [value]="place()"
+    (changed)="slide($event)"
+    [min]="slowest"
+    [max]="0"
+    [step]="0.25"
+  />
+  @if (pace().speed < 1) {
+    <rejiggie-switch-row
+      [inputId]="id + '-resets'"
+      label="Normal speed once solved"
+      i18n-label="@@jiggieNew.speedResets"
+      [on]="pace().resets"
+      (onChange)="changed.emit({ speed: pace().speed, resets: $event })"
+    />
+  }
+}

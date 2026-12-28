@@ -1,0 +1,300 @@
+@let shown = draft.example(previewing());
+
+<form (ngSubmit)="onSubmit()">
+  <rejiggie-room-form>
+    <rejiggie-last-settings
+      slot="settings"
+      class="mb-3 min-h-5 @max-xl:mb-1 @max-xl:min-h-10"
+      [shown]="draft.shownSettings"
+      [offers]="draft.offeredSettings"
+      (chosen)="chooseSettings($event)"
+    />
+
+    <ng-container ngProjectAs="[slot=room]">
+      <rejiggie-switch-row
+        inputId="jiggie_solo"
+        label="Play alone"
+        i18n-label="@@jiggieSolo.alone"
+        hint="The room is kept in this browser, under My puzzles."
+        i18n-hint="@@jiggieSolo.aloneHint"
+        [(on)]="draft.solo"
+      />
+
+      <rejiggie-room-name
+        inputId="jiggie_name"
+        [(value)]="draft.name"
+        [(suffix)]="draft.titleSuffix"
+        (focusout)="cutToLimit()"
+      />
+
+      @if (!draft.solo) {
+        <div class="flex min-w-0 flex-col gap-1">
+          <label class="j-label" for="jiggie_address" i18n="@@jiggieNew.address">Address</label>
+          <input
+            pInputText
+            id="jiggie_address"
+            autocomplete="off"
+            [maxlength]="limits.address"
+            [(ngModel)]="draft.address"
+            [ngModelOptions]="{ standalone: true }"
+            placeholder="Empty for a random one"
+            i18n-placeholder="@@jiggieNew.addressPlaceholder"
+          />
+        </div>
+
+        <fieldset class="flex min-w-0 flex-col">
+          <legend class="j-label mb-1" i18n="@@jiggieNew.room">Room</legend>
+          <ng-container [ngTemplateOutlet]="choices" [ngTemplateOutletContext]="{ rows: roomRows }" />
+        </fieldset>
+
+        @if (isOn('listable')) {
+          <div class="flex min-w-0 flex-col gap-1">
+            <label class="j-label" for="jiggie_room_key" i18n="@@jiggieNew.key">Key</label>
+            <input
+              pInputText
+              id="jiggie_room_key"
+              autocomplete="off"
+              [maxlength]="limits.key"
+              [(ngModel)]="draft.key"
+              [ngModelOptions]="{ standalone: true }"
+              placeholder="Empty to list it for everyone"
+              i18n-placeholder="@@jiggieNew.keyPlaceholder"
+            />
+          </div>
+
+          <div class="flex min-w-0 flex-col gap-1">
+            <label class="j-label" for="jiggie_tags" i18n="@@newRoom.tags">Tags</label>
+            <rejiggie-tag-field inputId="jiggie_tags" [(tags)]="draft.tags" [max]="limits.tags" />
+          </div>
+        }
+      }
+    </ng-container>
+
+    <div slot="rules" class="flex min-w-0 flex-col gap-3">
+      <rejiggie-room-rules
+        idPrefix="jiggie_rule_"
+        [only]="solvingRules"
+        [rules]="rules"
+        (changed)="setRule($event)"
+      />
+      @if (!draft.solo) {
+        <div class="flex min-w-0 flex-col">
+          <rejiggie-room-rules
+            idPrefix="jiggie_rule_"
+            [only]="playerRules"
+            [rules]="rules"
+            (changed)="setRule($event)"
+          />
+          <rejiggie-switch-row
+            inputId="jiggie_scores"
+            label="No player scores"
+            i18n-label="@@jiggieNew.noScores"
+            [on]="!isOn('scores')"
+            (onChange)="draft.choose('scores', !$event)"
+          />
+        </div>
+      }
+    </div>
+
+    <rejiggie-room-example
+      slot="example"
+      [puzzle]="shown"
+      [pieces]="pieces()"
+      [corner]="isMany ? shown.at + 1 : undefined"
+      [note]="hasNoPicture ? exampleNote : ''"
+      [disabled]="isReading()"
+      (opened)="openStudio()"
+    />
+
+    <ng-container ngProjectAs="[slot=pieces]" [ngTemplateOutlet]="picker()?.controls() ?? null" />
+
+    <rejiggie-create-room slot="create" [block]="block" [creating]="creating()" [failure]="failure()" />
+
+    <fieldset slot="puzzles" class="flex min-w-0 flex-col gap-2" [class.hidden]="hasNoPuzzles">
+      <legend class="j-label mb-2" i18n="@@newRoom.puzzles">Puzzles</legend>
+      <rejiggie-puzzle-picker
+        [mode]="isMany && draft.flipping ? 'selectable' : 'simple'"
+        controlsApart
+        [limits]="draft.limits"
+        picturesOnly
+        mayLackBack
+        [(staged)]="draft.staged"
+        [ratio]="draft.ratio"
+        [paired]="draft.flipping"
+        [cellCounts]="cellCounts()"
+        [selected]="selected"
+        (edited)="edit($event)"
+        (allChosen)="pick(undefined)"
+      />
+
+      @if (weight(); as weight) {
+        <p [class]="weight.isTooHeavy ? 'j-error' : 'j-warning'" role="status" data-testid="room-weight">
+          {{ weight.text }}
+        </p>
+      }
+
+      @for (film of films(); track film.picture) {
+        <div class="flex min-w-0 flex-col" role="group" [attr.aria-label]="film.name" data-testid="film">
+          <span class="j-label truncate">{{ film.name }}</span>
+          <rereaggie-video-choices
+            [picture]="film.picture"
+            [pace]="film.pace"
+            (changed)="play(film.picture, $event)"
+          />
+        </div>
+      }
+    </fieldset>
+
+    <ng-container ngProjectAs="[slot=cut]">
+      <fieldset class="flex min-w-0 flex-col gap-2">
+        <legend class="j-label mb-2" i18n="@@newRoom.pieceShape">Piece shape</legend>
+        <rejiggie-piece-shape
+          [large]="isTouch"
+          [settings]="draft.cut"
+          (settingsChange)="draft.chooseCut($event)"
+          [ratio]="draft.ratio ?? draft.staged[0].pieceAspect"
+          (ratioChange)="draft.chooseRatio($event)"
+          [cells]="isInCells"
+        />
+      </fieldset>
+
+      <fieldset class="flex min-w-0 flex-col">
+        <legend class="j-label mb-1" i18n="@@newRoom.pieceOptions">Piece options</legend>
+        <rejiggie-piece-switches
+          idPrefix="jiggie_"
+          [(rotation)]="draft.rotation"
+          [(flipping)]="draft.flipping"
+          [voronoi]="isInCells"
+          (voronoiChange)="draft.choose('voronoi', $event)"
+        />
+        <ng-container [ngTemplateOutlet]="choices" [ngTemplateOutletContext]="{ rows: pieceRows }" />
+
+        @if (!isMany && !hasNoPicture) {
+          <rejiggie-slider-row
+            class="mt-2"
+            label="Pieces held back"
+            i18n-label="@@jiggieNew.heldBack"
+            hint="You get them once the rest is done."
+            i18n-hint="@@jiggieNew.heldBackHint"
+            data-testid="held-back"
+            [shown]="draft.room.heldBack + ''"
+            [value]="draft.room.heldBack"
+            (changed)="draft.heldBack = $event"
+            [max]="draft.mostHeldBack"
+            [step]="1"
+          />
+        }
+      </fieldset>
+
+      @if (draft.flipping) {
+        <fieldset class="flex min-w-0 flex-col gap-3" data-testid="flipping">
+          <legend class="j-label mb-1">{{ flipsTitle }}</legend>
+          <rejiggie-switch-row
+            inputId="jiggie_linked"
+            label="A puzzle's pieces flip together"
+            i18n-label="@@jiggieNew.linked"
+            [on]="flips.linked"
+            (onChange)="flip({ linked: $event })"
+          />
+
+          <div class="flex min-w-0 flex-col">
+            <span class="j-label" id="jiggie_start" i18n="@@jiggieNew.start">Side up at the start</span>
+            <rejiggie-choice
+              [options]="starts"
+              [value]="start"
+              (valueChange)="flip({ start: $event })"
+              labelledBy="jiggie_start"
+            />
+          </div>
+
+          <div class="flex min-w-0 flex-col">
+            <span class="j-label" id="jiggie_self" i18n="@@jiggieNew.selfFlip"
+              >Puzzles flip by themselves</span
+            >
+            <div class="flex flex-wrap items-center gap-2">
+              <rejiggie-choice
+                [options]="selfFlips"
+                [value]="flips.self"
+                (valueChange)="flip({ self: $event })"
+                labelledBy="jiggie_self"
+              />
+              @if (flips.self !== 'off') {
+                <input
+                  pInputText
+                  pSize="small"
+                  class="w-24"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  data-testid="flip-times"
+                  [invalid]="badTimes"
+                  [ngModel]="times()"
+                  (ngModelChange)="time($event)"
+                  [ngModelOptions]="{ standalone: true }"
+                  aria-label="Seconds between flips"
+                  i18n-aria-label="@@jiggieNew.flipTimes"
+                />
+                <span class="text-sm text-(--p-text-muted-color)" i18n="@@jiggieNew.seconds">seconds</span>
+              }
+            </div>
+          </div>
+
+          <div class="flex min-w-0 flex-col">
+            <span class="j-label" id="jiggie_fit" i18n="@@jiggieNew.fit">If the back has another shape</span>
+            <rejiggie-choice
+              [options]="fits"
+              [value]="flips.fit"
+              (valueChange)="flip({ fit: $event })"
+              labelledBy="jiggie_fit"
+            />
+            <rejiggie-choice
+              class="mt-2"
+              [options]="fitted"
+              [value]="flips.fitted"
+              (valueChange)="flip({ fitted: $event })"
+              [label]="fittedLabel"
+            />
+          </div>
+
+          @if (ownFlips) {
+            <button
+              pButton
+              type="button"
+              size="small"
+              severity="secondary"
+              outlined
+              class="self-start"
+              (click)="flip()"
+              i18n="@@jiggieNew.likeAll"
+            >
+              Same as all puzzles
+            </button>
+          }
+        </fieldset>
+      }
+
+      <rejiggie-layout-picker
+        inPairs
+        [value]="draft.layout"
+        [withScript]="!!draft.scripted"
+        [isScripted]="draft.isScripted"
+        (chosen)="draft.chooseLayout($event)"
+        (scriptChosen)="draft.scripted && draft.layWith(draft.scripted)"
+      />
+    </ng-container>
+  </rejiggie-room-form>
+</form>
+
+<ng-template #choices let-rows="rows">
+  @for (row of rows; track row.choice) {
+    @let lacks = needs(row.choice);
+    <rejiggie-switch-row
+      [inputId]="'jiggie_' + row.choice"
+      [label]="row.label"
+      [hint]="row.hint ?? ''"
+      [on]="isOn(row.choice) !== !!row.isOpposite"
+      (onChange)="draft.choose(row.choice, $event !== !!row.isOpposite)"
+      [reason]="lacks"
+      [disabled]="!!lacks"
+    />
+  }
+</ng-template>
