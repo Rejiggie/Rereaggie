@@ -1,0 +1,30 @@
+<rejiggie-dialog [(visible)]="visible" styleClass="w-[min(24rem,95vw)]" [header]="title()">
+  <div class="flex flex-col gap-3" data-testid="follow-player">
+    <p i18n="@@jiggieFollow.when">You get a notification when this player:</p>
+    <div class="flex flex-col gap-1">
+      @for (event of events; track event) {
+        <rejiggie-switch-row
+          [inputId]="'jiggie-follow-player-' + event"
+          [label]="labels[event]"
+          [on]="chosen().has(event)"
+          (onChange)="choose(event, $event)"
+        />
+      }
+    </div>
+    <p class="text-sm text-(--p-text-muted-color)" i18n="@@jiggieFollow.while">
+      Only while this browser is open, up to a week after your last visit to a room.
+    </p>
+    <button
+      #button
+      pButton
+      type="button"
+      size="small"
+      class="self-end"
+      [disabled]="asking()"
+      (click)="ask()"
+      i18n="@@jiggieFollow.ask"
+    >
+      Ask to follow
+    </button>
+  </div>
+</rejiggie-dialog>
