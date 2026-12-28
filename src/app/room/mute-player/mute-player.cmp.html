@@ -1,0 +1,9 @@
+<rejiggie-dialog [(visible)]="visible" styleClass="w-[min(24rem,95vw)]" [header]="title()">
+  <div class="flex flex-col gap-2" data-testid="jiggie-mute-ranges">
+    @for (range of ranges; track range) {
+      <button pButton type="button" size="small" severity="secondary" (click)="mute(range)">
+        {{ labels[range] }}
+      </button>
+    }
+  </div>
+</rejiggie-dialog>

@@ -1,0 +1,286 @@
+<rejiggie-dialog
+  [(visible)]="visible"
+  (hidden)="chosen.set(undefined)"
+  styleClass="w-[min(34rem,95vw)]"
+  header="Room settings"
+  i18n-header="@@roomSettings.title"
+>
+  <div class="flex flex-col gap-5 text-sm" data-testid="host-tools">
+    <section class="flex flex-col gap-2">
+      <h3 class="j-label" i18n="@@jiggieHost.name">Room name</h3>
+      <form class="flex gap-2" (ngSubmit)="rename()">
+        <span class="flex min-w-0 flex-1" [rejiggieWarn]="without('ChangeRoomSettings')">
+          <input
+            pInputText
+            name="jiggie-room-name"
+            class="min-w-0 flex-1"
+            aria-label="Room name"
+            i18n-aria-label="@@jiggieHost.name"
+            [maxlength]="maxName"
+            [ngModel]="name()"
+            (ngModelChange)="name.set($event)"
+            [disabled]="!may('ChangeRoomSettings')"
+          />
+        </span>
+        <button
+          pButton
+          type="submit"
+          severity="secondary"
+          [rejiggieBarred]="without('ChangeRoomSettings') || (name().trim() ? '' : reasons.noName)"
+          i18n="@@jiggieHost.rename"
+        >
+          Rename
+        </button>
+      </form>
+    </section>
+
+    <section class="flex flex-col gap-2">
+      <h3 class="j-label" i18n="@@roomSettings.rules">Rules for everyone</h3>
+      @for (turn of [unsent()]; track turn) {
+        <rejiggie-room-rules
+          idPrefix="jiggie-rule-"
+          [only]="hostRules"
+          [rules]="rules()"
+          [locked]="barredRules()"
+          (changed)="setRule($event)"
+        />
+        <div class="flex flex-col">
+          <h4 class="j-label" i18n="@@jiggieNew.room">Room</h4>
+          <rejiggie-switch-row
+            inputId="jiggie-rule-private"
+            label="Private"
+            i18n-label="@@newRoom.private"
+            [on]="isPrivate()"
+            (onChange)="togglePrivate()"
+            [disabled]="!!hostOnly()"
+            [reason]="hostOnly()"
+          />
+          <rejiggie-switch-row
+            inputId="jiggie-rule-jigchan"
+            label="Allow Jig-chan"
+            i18n-label="@@jiggieNew.jigchan"
+            [on]="!!flags().jigchan"
+            (onChange)="setFlag('jigchan', $event)"
+            [disabled]="!may('ChangeRoomSettings')"
+            [reason]="without('ChangeRoomSettings')"
+          />
+        </div>
+      }
+    </section>
+
+    <section class="flex flex-col gap-2">
+      <h3 class="j-label w-fit" i18n="@@jiggieHost.access">Who can come in</h3>
+      <div class="flex flex-wrap gap-2">
+        <button
+          pButton
+          type="button"
+          size="small"
+          severity="secondary"
+          [rejiggieBarred]="without('Lock')"
+          (click)="command('/lock')"
+          i18n="@@jiggieHost.lock"
+        >
+          Close or open to newcomers
+        </button>
+        <button
+          pButton
+          type="button"
+          size="small"
+          severity="secondary"
+          [rejiggieBarred]="hostOnly() || (nsfw() ? reasons.isNsfw : '')"
+          (click)="markNsfw()"
+          i18n="@@jiggieHost.nsfw"
+        >
+          Mark as NSFW for good
+        </button>
+        <button
+          pButton
+          type="button"
+          size="small"
+          severity="secondary"
+          [rejiggieBarred]="without('Kick')"
+          (click)="unblockAll()"
+          i18n="@@jiggieHost.unblock"
+        >
+          Let everyone kicked back in
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="flex items-center gap-2" [rejiggieWarn]="without('SlowMode')">
+          <p-inputnumber
+            inputId="jiggie-slow"
+            [ngModel]="slowSeconds()"
+            (ngModelChange)="slowSeconds.set($event ?? 15)"
+            [min]="1"
+            [max]="3600"
+            [disabled]="!may('SlowMode')"
+            inputStyleClass="w-20"
+          />
+          <label for="jiggie-slow" i18n="@@jiggieHost.slowSeconds">seconds before a newcomer can play</label>
+        </span>
+        <button
+          pButton
+          type="button"
+          size="small"
+          severity="secondary"
+          [rejiggieBarred]="without('SlowMode')"
+          (click)="command('/slowmode ' + slowSeconds())"
+          i18n="@@jiggieHost.slowMode"
+        >
+          Slow mode on or off
+        </button>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-2">
+      <h3 class="j-label" i18n="@@jiggieHost.board">Table size</h3>
+      <div class="flex flex-wrap gap-2">
+        <button
+          pButton
+          type="button"
+          size="small"
+          severity="secondary"
+          [rejiggieBarred]="without('ResizeBoard')"
+          (click)="resizeTable()"
+          i18n="@@roomSettings.tableResize"
+        >
+          Resize the table
+        </button>
+        <button
+          pButton
+          type="button"
+          size="small"
+          severity="secondary"
+          [rejiggieBarred]="without('Cleanup')"
+          (click)="tidyUp()"
+          i18n="@@jiggieHost.tidyUp"
+        >
+          Put loose pieces back where they started
+        </button>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-2">
+      <h3 class="j-label" i18n="@@jiggieHost.rights">Players' rights</h3>
+      <p class="text-xs text-(--p-text-muted-color)" i18n="@@jiggieHost.rightsHint">
+        A right you give can't be taken back.
+      </p>
+      @for (user of others(); track user.id) {
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center gap-2">
+            <span class="min-w-0 flex-1 truncate font-semibold" [style.color]="user.color">{{
+              user.name
+            }}</span>
+            @if (isHost(user.held)) {
+              <span class="text-xs text-(--p-text-muted-color)" i18n="@@jiggieHost.isHost">Host</span>
+            }
+            <button
+              pButton
+              type="button"
+              size="small"
+              severity="secondary"
+              [rejiggieBarred]="without('Delegate')"
+              [attr.aria-expanded]="chosen() === user.id"
+              (click)="choose(user.id)"
+              i18n="@@jiggieHost.giveRights"
+            >
+              Give rights
+            </button>
+          </div>
+          @if (chosen() === user.id) {
+            <div class="grid gap-1.5 sm:grid-cols-2">
+              @for (right of givable(); track right) {
+                <rejiggie-check-row
+                  [inputId]="'jiggie-right-' + right"
+                  [label]="rightLabels[right]"
+                  [checked]="ticked().includes(right)"
+                  (changed)="tick(right, $event)"
+                />
+              } @empty {
+                <p class="text-(--p-text-muted-color)">{{ reasons.hasAll }}</p>
+              }
+            </div>
+            @if (hasCode() && user.hasCode && givable().length) {
+              <rejiggie-check-row
+                inputId="jiggie-later-rooms"
+                label="In all my rooms from now on"
+                i18n-label="@@jiggieTrust.lasting"
+                [checked]="alsoInLaterRooms()"
+                (changed)="alsoInLaterRooms.set($event)"
+              />
+            }
+            <div class="flex gap-2">
+              <button
+                pButton
+                type="button"
+                size="small"
+                [rejiggieBarred]="ticked().length ? '' : givable().length ? reasons.noTick : reasons.hasAll"
+                (click)="give(user.id)"
+                i18n="@@jiggieHost.give"
+              >
+                Give these
+              </button>
+              <button
+                pButton
+                type="button"
+                size="small"
+                severity="secondary"
+                [rejiggieBarred]="givable().length ? '' : reasons.hasAll"
+                (click)="command('/modid ' + user.id)"
+                i18n="@@jiggieHost.makeHost"
+              >
+                Make host too
+              </button>
+            </div>
+          }
+        </div>
+      } @empty {
+        <p class="text-(--p-text-muted-color)" i18n="@@jiggieHost.alone">Nobody else is here.</p>
+      }
+    </section>
+
+    <section class="flex flex-col items-start gap-2">
+      <h3 class="j-label" i18n="@@jiggieAccount.title">Your jiggie.fun account</h3>
+      <a
+        class="underline"
+        [routerLink]="accountPath"
+        target="_blank"
+        data-testid="jiggie-account-link"
+        i18n="@@jiggieAccount.link"
+        >Your account…</a
+      >
+    </section>
+
+    <section class="flex flex-col gap-2">
+      <h3 class="j-label" i18n="@@jiggieHost.end">Restart or delete</h3>
+      <div class="flex flex-wrap gap-2">
+        <button
+          pButton
+          type="button"
+          size="small"
+          severity="secondary"
+          [rejiggieBarred]="without('Restart')"
+          (click)="command('/kys')"
+          i18n="@@jiggieHost.restart"
+        >
+          Restart the room
+        </button>
+        <button
+          pButton
+          type="button"
+          size="small"
+          severity="danger"
+          [rejiggieBarred]="without('Delete')"
+          (click)="confirmDelete()"
+        >
+          {{ deleteText }}
+        </button>
+      </div>
+      <p class="text-xs text-(--p-text-muted-color)" i18n="@@jiggieHost.restartHint">
+        A restart can undo the last few seconds of play.
+      </p>
+    </section>
+  </div>
+</rejiggie-dialog>
+
+<rejiggie-question />

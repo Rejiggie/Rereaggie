@@ -1,0 +1,38 @@
+@if (request(); as asked) {
+  <section
+    class="j-panel fixed top-16 left-1/2 z-20 w-80 max-w-[calc(100vw-1rem)] -translate-x-1/2"
+    role="alertdialog"
+    aria-labelledby="jiggie-follow"
+    data-testid="follow-request"
+  >
+    <p id="jiggie-follow" i18n="@@jiggieFollow.asks">
+      <b>{{ asked.name }}</b> wants to follow you and hear when:
+    </p>
+    <ul class="list-disc pl-5 text-sm">
+      @for (event of asked.events; track event) {
+        <li>{{ event }}</li>
+      }
+    </ul>
+    <div class="flex gap-2">
+      <button
+        pButton
+        type="button"
+        size="small"
+        (click)="answer(asked.id, true)"
+        i18n="@@jiggieFollow.accept"
+      >
+        Accept
+      </button>
+      <button
+        pButton
+        type="button"
+        size="small"
+        severity="secondary"
+        (click)="answer(asked.id, false)"
+        i18n="@@jiggieFollow.refuse"
+      >
+        Refuse
+      </button>
+    </div>
+  </section>
+}
