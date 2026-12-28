@@ -18,12 +18,24 @@ const framed: Route = {
   ],
 };
 
-export const appRoutes: Route[] = [framed, { path: '**', redirectTo: 'rules' }];
+const studio: Route = {
+  path: 'new/studio',
+  loadChildren: () => import('./studio/studio.routes').then(m => m.studioRoutes),
+};
+
+const clone: Route = {
+  path: 'clone/:key',
+  loadComponent: () => import('rejiggie-client/pages/clone/clone.p').then(m => m.ClonePage),
+};
+
+export const appRoutes: Route[] = [framed, studio, clone, { path: '**', redirectTo: 'rules' }];
 
 export const pageAt: (address: string) => Route | undefined = () => {
   const [, path] = /^#\/([^?#]+)/.exec(location.hash) ?? [];
 
   if (!path) return framed;
+  if (path === studio.path) return undefined;
+  if (path.startsWith('clone/')) return clone;
 
   return framed.children?.some(child => child.path === path) ? framed : undefined;
 };
