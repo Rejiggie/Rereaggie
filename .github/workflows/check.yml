@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: check-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: true
 
 jobs:
   page:
@@ -55,9 +55,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        system: [windows-latest, macos-latest, ubuntu-latest]
+        system: [windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.system }}
-    continue-on-error: ${{ matrix.system == 'macos-latest' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

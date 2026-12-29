@@ -27,7 +27,7 @@ jobs:
       - name: Gather the files and their checksums
         run: |
           mkdir release
-          find made -type f -not -path 'made/page/*' -not -path 'made/program-macos-latest/*' -exec cp -t release {} +
+          find made -type f -not -path 'made/page/*' -exec cp -t release {} +
           cp vendor/rejiggie-client-*.tgz release/
           cd release
           sha256sum -- * > ../SHA256SUMS
