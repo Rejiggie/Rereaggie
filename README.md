@@ -2,19 +2,21 @@
 
 Another page for the jigsaw rooms of [jiggie.fun](https://jiggie.fun): the list of rooms, making one, and playing in it. It connects to the same server, so you are in the same rooms as everybody on the site itself. It isn't made by the people of jiggie.fun: the site and its server are [Reaggie](https://git.coom.tech/ebin2/reaggie), by ebin2 and others.
 
+**[Download for Windows](../../releases/latest/download/Rereaggie.exe)** · [Linux](../../releases/latest/download/rereaggie-linux-x64.tar.gz) · [Mac](#as-an-add-on) · [phone or tablet](#on-a-phone-or-tablet)
+
 ![A room in Re:reaggie: a half-solved puzzle, with the players and the chat at the side](.github/room.webp)
 
 ## Play on your computer
 
-Take the file for your computer from the [latest release](../../releases/latest) and open it. There is nothing to install. Re:reaggie opens in your browser and is connected to jiggie.fun. The program stops by itself a minute or so after you close the tab.
+Download the file for your computer and open it. There is nothing to install. Re:reaggie opens in your browser and is connected to jiggie.fun. The program stops by itself a minute or so after you close the tab.
 
-- **Windows:** `Rereaggie.exe`. The first time, Windows says that it protected your PC, because it doesn't know the program yet. Press **More info**, then **Run anyway**. If your browser stops the download, choose **Keep**.
+- **Windows:** [Rereaggie.exe](../../releases/latest/download/Rereaggie.exe). The first time, Windows says that it protected your PC, because it doesn't know the program yet. Press **More info**, then **Run anyway**. If your browser stops the download, choose **Keep**.
 - **Mac:** there is no program for it, so use the [add-on](#as-an-add-on).
-- **Linux:** `rereaggie-linux-x64.tar.gz`. Unpack it and run `./rereaggie`.
+- **Linux:** [rereaggie-linux-x64.tar.gz](../../releases/latest/download/rereaggie-linux-x64.tar.gz). Unpack it and run `./rereaggie`.
 
 Your name, color and account keys are kept in your browser, at `http://localhost:23544`. To play with an account you already have on jiggie.fun, press the setup button at the bottom of its front page, choose **Export All Setups to Clipboard**, and paste that on the **Account** page of Re:reaggie.
 
-To check a download, compare it with `SHA256SUMS` in the same release.
+To check a download, compare it with `SHA256SUMS` in the [latest release](../../releases/latest).
 
 If something is wrong, tell it in the [issues](../../issues) or in the **Feedback room**, with your system and browser. It's at the bottom of the front page and in the menu of every room. One thing can't be helped yet: the program doesn't use a proxy that you have to set by hand.
 
@@ -26,7 +28,7 @@ The window needs Chrome, Edge, Brave, Vivaldi or Chromium on your computer. It u
 
 ### As an add-on
 
-`rereaggie-addon.zip` puts a button in your browser that opens the room you are in on jiggie.fun in Re:reaggie. Unzip it first.
+[rereaggie-addon.zip](../../releases/latest/download/rereaggie-addon.zip) puts a button in your browser that opens the room you are in on jiggie.fun in Re:reaggie. Unzip it first.
 
 - **Chrome, Edge, Brave:** open `chrome://extensions`, switch on **Developer mode**, press **Load unpacked** and choose the folder.
 - **Firefox:** open `about:debugging#/runtime/this-firefox`, press **Load Temporary Add-on** and choose `manifest.json` in the folder. Firefox forgets it when it closes.
